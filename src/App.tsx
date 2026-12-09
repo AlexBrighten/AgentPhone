@@ -1,83 +1,39 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-import { BusinessSection } from './components/BusinessSection';
-import { HeroSection } from './components/HeroSection';
-import { HypothesesSection } from './components/HypothesesSection';
-import { IcpFunnelSection } from './components/IcpFunnelSection';
-import { MarketMapSection } from './components/MarketMapSection';
+import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { DiscussSection } from './components/DiscussSection';
-import { RoadmapSection } from './components/RoadmapSection';
-import type { HypothesisCategory } from './data/briefData';
+import { useAppRouter } from './lib/router';
+import { GeoAuditPage } from './pages/GeoAuditPage';
+import { HomePage } from './pages/HomePage';
+import { OutboundEnginePage } from './pages/OutboundEnginePage';
+import { PlaybookPage } from './pages/PlaybookPage';
 
-const sectionIds = [
-  'business',
-  'market',
-  'funnel',
-  'hypotheses',
-  'roadmap',
-  'discuss',
-];
+const ROUTE_TITLES = {
+  '/': 'AgentPhone — GTM Work Prepared for Manav & Meet',
+  '/geo-audit': '01 GEO Audit — AgentPhone GTM Work',
+  '/outbound-engine': '02 Signal-Based Outbound — AgentPhone GTM Work',
+  '/playbook': '03 30-Day Playbook — AgentPhone GTM Work',
+} as const;
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<string>('business');
-  const [hypothesisCategory, setHypothesisCategory] = useState<HypothesisCategory>('all');
-  const [highlightedHypothesis, setHighlightedHypothesis] = useState<string | null>(null);
+  const { route, navigate } = useAppRouter();
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-20% 0px -55% 0px',
-        threshold: [0.1, 0.3],
-      }
-    );
-
-    for (const id of sectionIds) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const handleSelectHypothesis = (code: string) => {
-    setHypothesisCategory('all');
-    setHighlightedHypothesis(code);
-    requestAnimationFrame(() => {
-      document.getElementById(`hypothesis-${code}`)?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center',
-      });
-    });
-    setTimeout(() => {
-      setHighlightedHypothesis((current) => (current === code ? null : current));
-    }, 2800);
-  };
+    document.title = ROUTE_TITLES[route];
+  }, [route]);
 
   return (
-    <div className="min-h-screen bg-[#08080a] text-[#f4f4f5]">
-      <Navbar activeSection={activeSection} />
-      <main>
-        <HeroSection />
-        <BusinessSection />
-        <MarketMapSection />
-        <IcpFunnelSection onSelectHypothesis={handleSelectHypothesis} />
-        <HypothesesSection
-          category={hypothesisCategory}
-          onCategoryChange={setHypothesisCategory}
-          highlightedCode={highlightedHypothesis}
-        />
-        <RoadmapSection onSelectHypothesis={handleSelectHypothesis} />
-        <DiscussSection />
+    <div className="flex min-h-screen flex-col bg-[#08080a] text-[#f4f4f5]">
+      <Navbar currentRoute={route} onNavigate={navigate} />
+
+      <main className="flex-1">
+        {route === '/' && <HomePage onNavigate={navigate} />}
+        {route === '/geo-audit' && <GeoAuditPage onNavigate={navigate} />}
+        {route === '/outbound-engine' && <OutboundEnginePage onNavigate={navigate} />}
+        {route === '/playbook' && <PlaybookPage onNavigate={navigate} />}
       </main>
+
+      <Footer onNavigate={navigate} />
       <Analytics />
     </div>
   );

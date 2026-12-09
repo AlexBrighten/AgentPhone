@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, ChevronRight, Target } from 'lucide-react';
-import { funnelStages, icpSectionIntro, icpSlices } from '../data/briefData';
+import { funnelMotionNote, funnelStages, icpSectionIntro, icpSlices } from '../data/briefData';
 
 interface IcpFunnelSectionProps {
   onSelectHypothesis: (code: string) => void;
@@ -44,9 +44,7 @@ export function IcpFunnelSection({ onSelectHypothesis }: IcpFunnelSectionProps) 
                     <span
                       className={`rounded border px-2 py-0.5 font-mono text-[11px] font-medium ${isPrimary
                           ? 'border-[#26b65a]/40 bg-[#26b65a]/15 text-[#4ade80]'
-                          : icp.tier === 'Feeder'
-                            ? 'border-sky-500/30 bg-sky-500/10 text-sky-300'
-                            : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+                          : 'border-white/15 bg-[#16161a] text-zinc-300'
                         }`}
                     >
                       {icp.code}
@@ -107,10 +105,14 @@ export function IcpFunnelSection({ onSelectHypothesis }: IcpFunnelSectionProps) 
                 numbers.
               </p>
             </div>
-            <span className="self-start rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+            <span className="self-start rounded border border-white/15 bg-[#16161a] px-2 py-0.5 font-mono text-[10px] text-zinc-300">
               HYPOTHESES · NO INTERNAL DATA
             </span>
           </div>
+
+          <p className="mt-4 rounded-lg border border-white/[0.06] bg-[#16161a]/60 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-300">
+            {funnelMotionNote}
+          </p>
 
           {/* Clickable 6-step pipeline */}
           <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
@@ -157,7 +159,7 @@ export function IcpFunnelSection({ onSelectHypothesis }: IcpFunnelSectionProps) 
                 </span>
               </div>
 
-              <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
+              <span className="rounded border border-white/15 bg-[#111114] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
                 HYPOTHESIZED BOTTLENECK
               </span>
             </div>

@@ -3,6 +3,13 @@ export interface SourceLink {
   url: string;
 }
 
+export interface TractionMetric {
+  value: string;
+  label: string;
+  detail: string;
+  source: SourceLink;
+}
+
 export interface DifferentiatorItem {
   title: string;
   detail: string;
@@ -52,6 +59,7 @@ export interface GrowthHypothesis {
   title: string;
   category: Exclude<HypothesisCategory, 'all'>;
   priorityRank: number;
+  parallelTrack?: boolean;
   timeframe: string;
   hypothesis: string;
   whyIBelieveIt: string;
@@ -72,77 +80,154 @@ export interface PriorityRow {
   notes: string;
 }
 
+export interface SharpQuestion {
+  id: string;
+  question: string;
+  whyItMatters: string;
+}
+
 export const epistemicBanner = {
   lead: "I've studied your business, identified where growth could come from, and have a few hypotheses I'd like to discuss with you.",
   context:
-    'This is outside-in research for the Founding GTM Engineer conversation. Every fact below is linked to a public source or explicitly labeled as an inference. I haven’t invented metrics, ARR, conversion rates, or customer quotes.',
+    'Outside-in GTM playbook updated with your Dec 9 TechCrunch $4.5M seed coverage and Dec 10 founder post. Every public number cites its source; inferences and untested hypotheses are explicitly tagged.',
   disclaimer:
-    'This is outside-in research only, from the web, docs, YC, GitHub and X as of Dec 9, 2026. It isn’t based on internal analytics, customer interviews or confidential data, and I’m happy to revise any section once I see real funnel numbers.',
+    'Outside-in research from TechCrunch, SiliconANGLE, Dealroom, agentphone.ai (pricing, blog, vs/twilio, llms.txt), YC, GitHub, and X as of Dec 10, 2026. Not based on internal funnel analytics or customer interviews.',
 };
 
 export const businessOverview = {
   company: 'AgentPhone',
+  legalEntity: 'Relay Innovations, Inc.',
   batch: 'YC Spring 2026 (P26)',
-  hq: 'New York, NY',
-  teamSize: 'Team of 2',
+  hq: 'San Francisco, CA (moved from NY per Dec 10 seed post)',
+  teamSize: 'Team of 2 · Hiring first engineers',
+  launched: 'April 2026',
+  investors:
+    'Y Combinator, Robinhood Ventures, Swift Ventures, Pioneer Fund, Rebel Fund, plus angels (incl. Paul Copplestone, Ivan Burazin)',
+  roadmapNote:
+    'Handles carrier registrations and compliance directly today (~48h approvals); expanding countries beyond US/CA/UK and targeting carrier status in 2027.',
   founders: [
     { name: 'Manav Modi', role: 'CEO' },
     { name: 'Meet Modi', role: 'CTO' },
   ],
   summary:
-    'Telephony infrastructure for AI agents: one API to provision a phone number and handle voice and messaging through a unified webhook, with real-time transcription so agents can reply in text.',
+    'Telephony infrastructure built for AI agents: one API and unified webhook (agent.message) to provision US, Canadian, and UK phone numbers for voice calls, SMS, RCS, iMessage, WhatsApp, and SIP trunking, with carrier compliance handled directly.',
   roleFraming:
-    'The role posting frames the ICPs as voice AI companies, vertical AI businesses, and AI-assistant builders, with founders leading sales and this role owning top-of-funnel demand.',
+    'Founding GTM Engineer posting frames the ICPs as voice AI companies, vertical AI businesses, and AI-assistant builders, with founders closing deals and this role building top-of-funnel demand and technical growth systems.',
   links: [
-    { label: 'agentphone.to', url: 'https://agentphone.to/' },
     { label: 'agentphone.ai', url: 'https://agentphone.ai/' },
-    { label: 'YC Company Page', url: 'https://www.ycombinator.com/companies/agentphone' },
+    { label: 'agentphone.ai/blog/seed-round', url: 'https://agentphone.ai/blog/seed-round' },
     {
-      label: 'Launch YC',
-      url: 'https://www.ycombinator.com/launches/QNE-agentphone-phone-numbers-for-ai-agents',
+      label: 'TechCrunch ($4.5M Seed)',
+      url: 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/',
+    },
+    {
+      label: 'SiliconANGLE',
+      url: 'https://siliconangle.com/2026/12/09/startup-agentphone-raises-4-5m-to-fix-up-ai-agents-with-their-own-phone-numbers/',
     },
     { label: 'Pricing', url: 'https://agentphone.ai/pricing' },
-    { label: 'Docs Usage', url: 'https://docs.agentphone.to/usage' },
+    { label: 'llms.txt', url: 'https://agentphone.ai/llms.txt' },
+    { label: 'YC Company Page', url: 'https://www.ycombinator.com/companies/agentphone' },
+    { label: 'GitHub', url: 'https://github.com/AgentPhone-AI' },
   ] satisfies SourceLink[],
   wedgeInference:
-    'AgentPhone sits between cheap carriers, where you assemble everything yourself, and full voice-agent platforms, where you adopt their agent runtime. The wedge looks like “give my agent a phone identity across channels,” especially for MCP and coding-agent workflows and for iMessage, rather than “buy a finished receptionist.”',
+    'AgentPhone sits between raw carriers (Twilio + Twilio Agent Connect, Telnyx — where teams wire separate webhooks and Trust Hub compliance themselves) and full voice-agent runtimes (Vapi, Retell, Bland — where you adopt their agent runtime). With ~48h direct compliance, isolated sub-accounts, SIP trunking, and iMessage, the wedge is "one verified multi-channel phone identity that belongs to the agent."',
 };
+
+export const seedTractionMetrics: TractionMetric[] = [
+  {
+    value: '$4.5M Seed',
+    label: 'Announced Dec 9–10, 2026',
+    detail: 'YC, Robinhood Ventures, Swift Ventures, Pioneer Fund, Rebel Fund & angels',
+    source: {
+      label: 'TechCrunch (Dec 9)',
+      url: 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/',
+    },
+  },
+  {
+    value: '7,500 (~25% paid)',
+    label: 'Customers since April 2026',
+    detail: 'From hobbyists to a public real estate company & large HR platform (~1,875 paid implied)',
+    source: {
+      label: 'TechCrunch + Seed Post',
+      url: 'https://agentphone.ai/blog/seed-round',
+    },
+  },
+  {
+    value: '50M+ / 30d',
+    label: 'Calls & texts (1M+ / day TC)',
+    detail: '50M+ calls and texts in the last 30 days across US, Canada, and UK',
+    source: {
+      label: 'AgentPhone Seed Post (Dec 10)',
+      url: 'https://agentphone.ai/blog/seed-round',
+    },
+  },
+  {
+    value: '≥2× / mo (6 mos)',
+    label: '7-figure ARR trajectory',
+    detail: 'Team of 2 · ~48h carrier approval · targeting carrier status in 2027',
+    source: {
+      label: 'TechCrunch + Seed Post',
+      url: 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/',
+    },
+  },
+];
+
+export const seedSources: SourceLink[] = [
+  {
+    label: 'TechCrunch (Dec 9)',
+    url: 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/',
+  },
+  {
+    label: 'AgentPhone Seed Post (Dec 10)',
+    url: 'https://agentphone.ai/blog/seed-round',
+  },
+  {
+    label: 'SiliconANGLE (Dec 9)',
+    url: 'https://siliconangle.com/2026/12/09/startup-agentphone-raises-4-5m-to-fix-up-ai-agents-with-their-own-phone-numbers/',
+  },
+  {
+    label: 'Dealroom',
+    url: 'https://dealroom.co/news/180435-agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/',
+  },
+];
 
 export const differentiators: DifferentiatorItem[] = [
   {
-    title: 'Agent-first identity & unified webhook',
-    detail: 'Conversation threading across voice calls and messages through one webhook.',
-    source: { label: 'Homepage FAQ', url: 'https://agentphone.to/' },
+    title: 'Agent-first identity & unified agent.message webhook',
+    detail:
+      'Conversation threading across voice transcripts, SMS, MMS, iMessage, RCS, and WhatsApp on one HMAC-signed webhook, plus self-signup (/v0/agent/sign-up).',
+    source: { label: 'llms.txt', url: 'https://agentphone.ai/llms.txt' },
   },
   {
-    title: 'Native MCP (~28 tools)',
-    detail: 'Hosted MCP server plus npx agentphone-mcp (~134 GitHub stars on the MCP server repo).',
-    source: { label: 'MCP Docs', url: 'https://docs.agentphone.ai/mcp' },
-    badge: '~28 tools · ~134★',
+    title: 'Hosted MCP + stdio package (28 tools)',
+    detail:
+      'Hosted OAuth/API-key endpoint at mcp.agentphone.ai plus npx agentphone-mcp (134 GitHub stars, updated Dec 9).',
+    source: { label: 'agentphone-mcp GitHub', url: 'https://github.com/AgentPhone-AI/agentphone-mcp' },
+    badge: '28 tools · 134★',
   },
   {
-    title: 'SDKs, Claude Code skills & adapters',
-    detail: 'Python and Node SDKs, Claude Code skills, plus CrewAI and OpenAI Agents SDK adapters.',
-    source: { label: 'AgentPhone-AI GitHub', url: 'https://github.com/AgentPhone-AI' },
+    title: 'Direct compliance (~48h) & isolated sub-accounts',
+    detail:
+      'AgentPhone handles 10DLC/toll-free approvals (~48h, $25 once sole prop/standard) and per-customer sub-account isolation.',
+    source: { label: 'vs/twilio', url: 'https://agentphone.ai/vs/twilio' },
   },
   {
-    title: 'iMessage with RCS-to-SMS fallback',
-    detail: 'Dedicated iMessage lines paired with automatic fallback routing.',
+    title: 'SIP trunking alongside hosted/webhook voice',
+    detail:
+      'Point AgentPhone numbers to LiveKit, Retell, Vapi, or ElevenLabs over SIP at 0.374¢/min inbound and 1.98¢/min outbound.',
+    source: { label: 'Pricing', url: 'https://agentphone.ai/pricing' },
+  },
+  {
+    title: 'Dedicated iMessage with SMS fallback',
+    detail:
+      '$150/mo inbound or $250/mo dedicated send+receive line, falling back to SMS for Android from the same number identity.',
     source: { label: 'iMessage API Blog', url: 'https://agentphone.ai/blog/imessage-api' },
   },
   {
-    title: 'OpenAI plugin directory listing',
-    detail: 'Publicly announced on Dec 2 via @AgentPhoneHQ.',
-    source: {
-      label: 'X announcement (Dec 2)',
-      url: 'https://x.com/AgentPhoneHQ/status/2128187052143583259',
-    },
-  },
-  {
-    title: 'Security & ecosystem signals',
+    title: 'SOC 2 Type I, SDKs & Claude Code / OpenAI distribution',
     detail:
-      'Homepage footer states SOC 2 Type I. YC lists teams “building with” Google ADK, Replit, YC, Sim AI, LangChain and Alchemy — treated as named integrations or early builders, not verified paying logos.',
-    source: { label: 'Homepage footer', url: 'https://agentphone.to/' },
+      'Footer states AICPA SOC 2 Type I; Python/TS/Go SDKs, CrewAI, OpenAI Agents adapters, Chat SDK adapter, and OpenAI plugin directory.',
+    source: { label: 'AgentPhone-AI GitHub', url: 'https://github.com/AgentPhone-AI' },
   },
 ];
 
@@ -151,118 +236,122 @@ export const competitorMap: CompetitorRow[] = [
     id: 'agentphone',
     who: 'AgentPhone',
     highlight: true,
-    whatTheySell: 'Agent-native numbers with voice, SMS, iMessage, RCS, WhatsApp and MCP',
-    pricingSignal: '$3/number; $0.13 to $0.22/min; iMessage $150 to $250/line',
+    whatTheySell:
+      'Agent-native US/CA/UK numbers, voice (hosted/webhook/SIP), SMS, iMessage, RCS (beta), WhatsApp (beta), MCP, sub-accounts, ~48h compliance',
+    pricingSignal: '$3/number; $0.13–$0.22/min voice; SIP 0.374¢ in / 1.98¢ out; iMessage $150–$250/line',
     pricingSources: [{ label: 'pricing', url: 'https://agentphone.ai/pricing' }],
     howTheyAcquire:
-      'YC launch, docs and MCP registry, X (@AgentPhoneHQ, ~1.6k followers), OpenAI plugins, third-party comparison posts',
-    acquisitionSources: [{ label: '@AgentPhoneHQ', url: 'https://x.com/AgentPhoneHQ' }],
+      '$4.5M seed press (7.5k customers, ~25% paid, 50M+ calls/texts in 30d), YC, MCP registry (6/6 GEO), /compare hub, X',
+    acquisitionSources: [
+      { label: 'Seed Post', url: 'https://agentphone.ai/blog/seed-round' },
+      {
+        label: 'TechCrunch',
+        url: 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/',
+      },
+    ],
   },
   {
     id: 'carriers',
-    who: 'Twilio / Telnyx / Vonage',
-    whatTheySell: 'Carrier primitives',
+    who: 'Twilio (+ Agent Connect) / Telnyx / Plivo',
+    whatTheySell:
+      'Carrier primitives plus Twilio Agent Connect (open-source Python/TS middleware) and ConversationRelay',
     pricingSignal:
-      'Telnyx about $1/number; Twilio about $1.15; voice roughly $0.005 to $0.014/min',
+      'Twilio ~$1.15/num, $0.0083/SMS, $0.07/min ConversationRelay; Telnyx ~$1/num; Plivo ~$0.50/num',
     pricingSources: [
+      { label: 'vs/twilio', url: 'https://agentphone.ai/vs/twilio' },
       { label: 'Telnyx', url: 'https://telnyx.com/pricing/numbers' },
       { label: 'Twilio', url: 'https://www.twilio.com/en-us/voice/pricing/us' },
     ],
-    howTheyAcquire: 'SEO and docs gravity; the default embed inside Vapi, Retell and Bland',
+    howTheyAcquire:
+      'Dominant SEO & GEO (Twilio named in 40/60 AI captures, Telnyx 39/60); default embed in Vapi, Retell, Pipecat, Patter',
   },
   {
     id: 'voice-platforms',
-    who: 'Vapi / Retell / Bland',
-    whatTheySell: 'Full voice-agent platforms, number often bundled',
-    pricingSignal: 'Headline roughly $0.05 to $0.14/min with different inclusions',
+    who: 'Vapi / Retell AI / Bland AI',
+    whatTheySell: 'Full voice-agent platforms (STT/LLM/TTS orchestration), often bundling phone numbers',
+    pricingSignal: 'Headline ~$0.05–$0.14/min depending on stack; Bland $19.99/mo Agent Phone Plan',
     pricingSources: [
-      {
-        label: 'Stackbinary',
-        url: 'https://stackbinary.io/insights/voice-ai-pricing-per-minute-2026',
-      },
+      { label: 'Compare Hub', url: 'https://agentphone.ai/compare' },
+      { label: 'Vapi vs AgentPhone', url: 'https://agentphone.ai/vs/vapi' },
     ],
-    howTheyAcquire: 'Developer SEO, Discord, Product Hunt and HN, partnerships, content',
+    howTheyAcquire: 'Comparison SEO (Bland dominates SERPs), Discord, YC, open-source/ecosystem content',
   },
   {
     id: 'agent-peers',
-    who: 'Agent-native peers (Dial, AgentCall, KaiCalls and others)',
-    whatTheySell: 'Number plus agent tooling and MCP',
-    pricingSignal: 'About $2 to $5/number/mo class',
+    who: 'Agent-native peers (Dial, AgentCall, Saperly, AgentLine)',
+    whatTheySell: 'Agent phone numbers, OTP/SMS tooling, and MCP servers',
+    pricingSignal: 'Roughly $2–$5/number/mo class; Dial cited in 20/60 GEO captures',
     pricingSources: [
-      { label: 'Stork', url: 'https://www.stork.ai/blog/phone-numbers-for-ai-agents-2026' },
+      { label: 'Best APIs roundup', url: 'https://agentphone.ai/blog/best-phone-number-apis-for-ai-agents' },
     ],
-    howTheyAcquire: 'The same “phone number for AI agent” SEO and GEO cluster',
+    howTheyAcquire: 'Competing directly on "phone number for AI agent" tutorials, Cursor/Claude MCP SEO, and awesome lists',
   },
   {
     id: 'imessage-apis',
-    who: 'Sendblue / Blooio / LoopMessage / Linq',
-    whatTheySell: 'iMessage-first APIs',
-    pricingSignal:
-      'Sendblue: free sandbox plus $100/line AI Agent plan; others roughly $39 to $289+/line in third-party roundups',
+    who: 'Sendblue / Linq / Blooio / LoopMessage',
+    whatTheySell: 'iMessage-first APIs (Linq & Sendblue appeared in 6/6 tools on GEO iMessage prompt Q8)',
+    pricingSignal: 'Sendblue $100/line AI Agent plan (no voice); Linq custom flat monthly',
     pricingSources: [{ label: 'Sendblue', url: 'https://www.sendblue.com/pricing' }],
-    howTheyAcquire: 'Content SEO (“iMessage API”), CRM integrations, MCP',
+    howTheyAcquire: '"iMessage API" SEO, CRM/SDK connectors (e.g. GetStream/Agents ships Linq), MCP',
   },
 ];
 
 export const discoveryInsight = {
   observed:
-    'Comparison articles (“phone numbers for AI agents,” “iMessage API pricing”), MCP registries and directories, coding-agent prompts, YC Launch, X and Discord, framework docs (LangChain, ADK), and “Twilio for agents” searches.',
-  unverifiedGap:
-    'I found no clear Product Hunt or Show HN launch for AgentPhone in public search, which may be an opportunity (treat the absence as unverified).',
+    'Live GEO captures (60 responses, Dec 8–10) show strong MCP recall (6/6 on Q6) and API roundups (5/6 on Q2), but 1/10 on ChatGPT and 0/6 on Q10 ("voice AI startup infra") despite /compare pages published Nov 18.',
 };
 
 export const icpSectionIntro =
-  'The role posting names voice AI companies, vertical AI businesses, and AI-assistant builders (Primary B/C). Coding/MCP developers (Feeder A) and iMessage lines (Test D) are outside-in additions worth testing — not equal-weight revenue ICPs.';
+  'The role posting names voice AI companies, vertical AI businesses, and AI-assistant builders (Primary B/C). Coding/MCP developers (Feeder A) and iMessage lines (Test D) remain secondary motions — one feeds top-of-funnel adoption, the other tests high-ACV messaging.';
 
 export const icpSlices: IcpSlice[] = [
   {
     id: 'icp-primary',
     tier: 'Primary ICP',
     code: 'PRIMARY · B/C',
-    segment: 'Voice AI, vertical AI & AI-assistant teams',
-    alignmentNote: 'Matches the role posting',
+    segment: 'Voice AI, vertical AI & AI-assistant platforms',
+    alignmentNote: 'Matches role posting + seed post logos',
     examples:
-      'Voice AI platforms needing customer sub-accounts (B) and vertical AI products in recruiting, on-call, or scheduling (C).',
+      'Vertical AI in recruiting/intake (e.g., Speko), dealerships (ShortLoop), healthcare, real estate, and HR platforms (seed post names a public real estate co. and large HR platform).',
     buyingTrigger:
-      'Just got a voice or messaging agent working and now need real phone numbers + sub-accounts for customers — or hit Twilio/10DLC friction on outbound SMS.',
+      'Hitting Twilio 10DLC rejection delays across end-customer accounts, or needing SIP trunking + unified SMS/iMessage follow-up alongside LiveKit/Retell/custom voice.',
     howTheyDiscover:
-      'Partnerships, YC network, problem-led SEO, “Twilio alternative for agents,” and signal outbound (GitHub deps, voice AI job posts).',
+      'Signal-based outbound (Ashby Voice AI jobs, YC directory, GitHub Twilio/Telnyx deps), platform partnerships, and "Twilio alternative / Agent Connect" comparisons.',
     buyMotion:
-      'Sales-assisted. B (platform sub-accounts) is likely highest ACV and the strongest fit for founder-led sales; C converts trial credit → usage → card.',
+      'Sales-assisted or fast self-serve -> sub-account rollout. Highest ACV via per-customer sub-accounts and committed minutes.',
   },
   {
     id: 'icp-feeder',
     tier: 'Feeder',
     code: 'FEEDER · A',
     segment: 'Coding & MCP agent developers',
-    alignmentNote: 'Outside-in addition · User, not buyer',
+    alignmentNote: 'Top-of-funnel distribution feeder',
     examples:
-      'Developers wiring phone capabilities inside Cursor, Claude Code, and OpenClaw workflows.',
+      'Builders connecting Cursor, Claude Code, Codex, or ChatGPT to mcp.agentphone.ai or npx agentphone-mcp (134★).',
     buyingTrigger:
-      'Building or testing an agent workflow locally and wanting a number + SMS/voice via npx agentphone-mcp in under 10 minutes.',
-    howTheyDiscover: 'MCP registries, npx configs, Claude Code skills, X demos, starter kits.',
+      'Wanting an agent to sign itself up via prompt (/v0/agent/sign-up) and place a call or text in under 10 minutes with $5 free credit.',
+    howTheyDiscover: 'GEO MCP prompts (6/6 tools), Claude marketplace connector, GitHub, npm.',
     buyMotion:
-      'Self-serve. Low solo revenue ($3/number + $0.13/min); acts as the top-of-funnel distribution feeder and champion path into B/C companies.',
+      'Self-serve ($3/no. + usage). Low solo ACV; drives word-of-mouth and internal champions at Primary B/C startups.',
   },
   {
     id: 'icp-test',
     tier: 'High-ACV Test',
     code: 'TEST · D',
-    segment: 'iMessage-heavy consumer & sales agents',
-    alignmentNote: 'Outside-in addition · Small high-ticket test',
+    segment: 'iMessage-heavy consumer & sales assistants',
+    alignmentNote: 'Narrow high-ticket test',
     examples:
-      'Consumer assistants and high-response outbound workflows where blue-bubble delivery matters.',
+      'Consumer concierge and outbound follow-up agents where blue-bubble delivery + read receipts move reply rates.',
     buyingTrigger:
-      'Standard SMS reply rates underperform and a team needs dedicated iMessage ($150–$250/mo flat) with RCS-to-SMS fallback.',
-    howTheyDiscover: '“iMessage API” and alternatives SEO against Sendblue and Linq.',
+      'SMS reply ceilings, or multi-provider split (e.g., running Telnyx for SMS and Linq separately for iMessage).',
+    howTheyDiscover: 'GEO & SEO around "iMessage API for AI agents" (3/6 GEO on Q8; 0/5 search snippets).',
     buyMotion:
-      'Clearest high-ACV line on the rate card ($150 inbound / $250 dedicated); run as a narrow, high-ticket test rather than a broad core slice.',
+      '$150 inbound / $250 dedicated monthly line. Cleanest high-ARPU flat SKU, kept focused rather than diluting Primary B/C.',
   },
 ];
 
-// Render this one line above the funnel stages (see the JSX snippet in the chat).
 export const funnelMotionNote =
-  'The six stages below describe the self-serve motion (Feeder A, and the trial path of Primary C). Primary B/C platform teams usually enter through founder-led sales: intro call → sandbox or sub-account pilot → trial → committed usage. Stage notes call out where that path differs.';
+  'Public Dec 9 TechCrunch reporting shows 7,500 customers with ~25% paying (~1,875 paid, ~5,625 unpaid). That ~25% conversion rate is already healthy for developer PLG — the priority is protecting it as post-seed press drives new traffic while lifting the remaining bottlenecks below.';
 
 export const funnelStages: FunnelStage[] = [
   {
@@ -270,53 +359,53 @@ export const funnelStages: FunnelStage[] = [
     step: 1,
     label: 'Awareness',
     shortLabel: 'Awareness',
-    bottleneckTitle: 'Category fragmentation & search capture',
+    bottleneckTitle: 'ChatGPT (1/10) & search snippet (0/10) blind spots',
     hypothesis:
-      'The category is still fragmented; many “voice AI” searches land on Vapi, Retell or Bland rather than number infrastructure. Primary B/C teams are more likely reached through partnerships and signal-based outbound than through search.',
+      'Dec 8–10 captures show strong MCP recall (6/6), yet ChatGPT missed AgentPhone on 9 of 10 prompts and Grok web search returned 0/10 own-domain snippets. Primary B/C teams are also missed unless reached via signal outbound and framework partnerships.',
     isInference: true,
-    relatedHypotheses: ['H1', 'H2', 'H5'],
+    relatedHypotheses: ['H1', 'H4', 'H5'],
   },
   {
     id: 'signup',
     step: 2,
     label: 'Signup ($5 credit)',
     shortLabel: 'Signup',
-    bottleneckTitle: 'Path decision stall (Webhook vs Hosted)',
+    bottleneckTitle: 'Protecting conversion during post-seed press spike',
     hypothesis:
-      'Friction is low by design ($5 signup credit, no card); inference: some users stall choosing between webhook and hosted agent. Platform teams may instead ask for a sandbox or sub-account setup before signing up.',
+      'With $5 free credit and two voice modes (hosted vs. webhook) plus agent self-signup (/v0/agent/sign-up), post-seed press visitors can stall if the 60-second hosted path vs. bring-your-own-webhook/SIP choice is unclear.',
     isInference: true,
-    relatedHypotheses: ['H6', 'H3'],
+    relatedHypotheses: ['H6', 'H2'],
   },
   {
     id: 'provisioned',
     step: 3,
     label: 'Number provisioned',
     shortLabel: 'Provision',
-    bottleneckTitle: 'First send compliance wall (10DLC)',
+    bottleneckTitle: '48h 10DLC approval expectations vs. instant voice',
     hypothesis:
-      'Outbound US SMS needs 10DLC registration (per the docs); texting-heavy builders may bounce here before reaching live value.',
+      'Numbers provision in seconds and carrier approvals take ~48 hours (per Dec 10 seed post). Clearly separating instant inbound/voice testing from the 48h outbound 10DLC checklist prevents early churn.',
     isInference: true,
-    relatedHypotheses: ['H6', 'H2'],
+    relatedHypotheses: ['H6', 'H4'],
   },
   {
     id: 'first-send',
     step: 4,
-    label: 'First message or call',
+    label: 'First call or text',
     shortLabel: 'First Call/SMS',
-    bottleneckTitle: 'Undefined activation & $5 credit exhaustion',
+    bottleneckTitle: 'Time-to-wow-call across the ~75% unpaid cohort',
     hypothesis:
-      'The $5 credit may run out before the “aha”; activation is undefined without internal data. For a platform evaluating AgentPhone, a slow first call also weakens the trial, so this stage matters for B/C too.',
+      '~25% of 7,500 customers already pay (~1,875 accounts). Helping the remaining ~75% reach their first live call/SMS before $5 credit exhaustion — or routing platforms directly to sub-accounts — protects and raises conversion.',
     isInference: true,
-    relatedHypotheses: ['H6'],
+    relatedHypotheses: ['H6', 'H2'],
   },
   {
     id: 'paid',
     step: 5,
-    label: 'Card or paid usage',
+    label: 'Paid usage (~25%)',
     shortLabel: 'Paid',
-    bottleneckTitle: 'Self-serve to committed usage handoff',
+    bottleneckTitle: 'Protect & raise a decent ~25% conversion rate',
     hypothesis:
-      'Self-serve: moving builders from sandbox experiments into production workloads where card-on-file feels obvious. Primary B/C: converting a founder-led trial or sub-account pilot into committed usage.',
+      'Press spikes typically dilute free-to-paid percentages with tourist signups. Instrumenting activation cohorts by source (seed press vs. MCP vs. signal outbound) lets the team protect ~25% paid conversion while pushing higher.',
     isInference: true,
     relatedHypotheses: ['H6', 'H3'],
   },
@@ -325,173 +414,174 @@ export const funnelStages: FunnelStage[] = [
     step: 6,
     label: 'Expansion',
     shortLabel: 'Expand',
-    bottleneckTitle: 'iMessage price jump & platform sub-account motion',
+    bottleneckTitle: 'Sub-account rollout, SIP trunking & iMessage SKU',
     hypothesis:
-      'The iMessage price jump ($3/mo number → $150–$250/mo flat line); platforms need a clear sub-account go-to-market.',
+      'Multi-tenant platforms expand via per-customer sub-accounts and SIP trunking (0.374¢ in / 1.98¢ out); consumer/sales agents jump to $150–$250/mo iMessage lines.',
     isInference: true,
-    relatedHypotheses: ['H3', 'H1'],
+    relatedHypotheses: ['H3', 'H4', 'H1'],
   },
 ];
 
 export const growthHypotheses: GrowthHypothesis[] = [
   {
-    id: 'H1',
-    code: 'H1',
-    title: 'SEO and GEO: own the “give my AI agent a phone number” cluster',
-    category: 'distribution',
-    priorityRank: 3,
-    timeframe: '2 weeks',
-    hypothesis:
-      'Comparison and how-to pages that Google and LLMs cite will bring more qualified self-serve signups than brand-only traffic.',
-    whyIBelieveIt:
-      'Third parties already rank for this query (Stork, Carly), and AgentPhone’s own iMessage guide shows content can work.',
-    sources: [
-      {
-        label: 'Stork (2026 guide)',
-        url: 'https://www.stork.ai/blog/phone-numbers-for-ai-agents-2026',
-      },
-      {
-        label: 'Carly on AgentPhone',
-        url: 'https://www.usecarly.com/blog/agentphone/',
-      },
-      {
-        label: 'AgentPhone iMessage guide',
-        url: 'https://agentphone.ai/blog/imessage-api',
-      },
-    ],
-    experimentSteps: [
-      'Ship 3 pages: AgentPhone vs Twilio vs Telnyx for agents; “How to give Claude Code or Cursor a phone number”; an iMessage API alternatives table.',
-      'Add llms.txt and structured FAQ blocks.',
-      'Ask 20 variations of “how would you give an AI agent a phone number?” in ChatGPT, Claude and Perplexity, and track brand mention rate in week 0 versus week 2.',
-    ],
-    successMetric:
-      'At least 30% lift in brand mentions across those prompts, and at least 50 organic visits a day to the new pages (or clear indexation) by day 14.',
-    effort: '20–30 hrs · $0–$100 in tools',
-    risk: 'Low risk, but content compounds slowly.',
-  },
-  {
-    id: 'H2',
-    code: 'H2',
-    title: 'Technical distribution: one shareable “agent phone” starter kit',
-    category: 'distribution',
-    priorityRank: 2,
-    timeframe: '14 days',
-    hypothesis:
-      'A copy-paste MCP and webhook template (on-call alerting, receptionist, or recruiter screener) will turn Feeder (A) developer usage into internal champions and convert Primary (B/C) builders faster than generic API docs.',
-    whyIBelieveIt:
-      'Public repos already exist under AgentPhone-AI, and the OpenAI plugin listing and MCP are live distribution surfaces. Solo devs are low-ACV users, so the goal is distribution that feeds B/C teams.',
-    sources: [{ label: 'AgentPhone-AI GitHub', url: 'https://github.com/AgentPhone-AI' }],
-    experimentSteps: [
-      'Publish one polished template repo and a 60-second demo video.',
-      'Post to X, Discord, Show HN and MCP directories.',
-      'Wire UTM tags and signup-source instrumentation across every repo and video link.',
-    ],
-    successMetric:
-      'At least 100 unique clones or stars, or at least 40 attributed signups, in 14 days.',
-    effort: '15–25 hrs',
-    risk: 'Medium risk: noise without activation.',
-  },
-  {
-    id: 'H3',
-    code: 'H3',
-    title: 'Partnerships with voice and agent platforms',
-    category: 'outbound',
-    priorityRank: 6,
-    timeframe: 'Parallel · >2 wk cycle',
-    hypothesis:
-      'Co-selling or “powered by AgentPhone” embeds with 3 to 5 platforms (Primary B) will produce the highest ACV and strongest fit for founder-led sales.',
-    whyIBelieveIt:
-      'The YC launch already names framework adjacency, the role focuses on business customers, and sub-accounts are on the rate card. Ranked #6 in the 30-day sequence only because enterprise/partner cycles exceed two weeks — outreach runs in parallel from day 1.',
-    sources: [
-      {
-        label: 'Launch YC',
-        url: 'https://www.ycombinator.com/launches/QNE-agentphone-phone-numbers-for-ai-agents',
-      },
-      { label: 'Pricing (Sub-accounts)', url: 'https://agentphone.ai/pricing' },
-    ],
-    experimentSteps: [
-      'Build a partner one-pager and a sandbox partner-key flow.',
-      'Reach out to 25 ICP platforms (script plus CRM).',
-      'Aim for 5 intro calls and 1 live integration spike.',
-    ],
-    successMetric:
-      'At least 1 signed design partner, or at least 3 paid platform trials started.',
-    effort: '20 hrs + founder time on calls',
-    risk: 'Sales cycles may exceed two weeks, so track pipeline created as the primary leading metric.',
-  },
-  {
-    id: 'H4',
-    code: 'H4',
-    title: 'Signal-based outbound',
-    category: 'outbound',
-    priorityRank: 4,
-    timeframe: '30 days (~50/wk)',
-    hypothesis:
-      'A script that catches Primary (B/C) startups right at their buying trigger — already wiring Twilio or Telnyx for agents (GitHub dependencies, “voice AI” job posts, YC batch lists) — will book founder-led demos at an acceptable cost.',
-    whyIBelieveIt:
-      'Carriers remain the default, and AgentPhone’s FAQ already positions itself against Twilio.',
-    sources: [{ label: 'Homepage FAQ', url: 'https://agentphone.to/' }],
-    experimentSteps: [
-      'Build a Python script that pulls from GitHub code search, public job listings and the YC directory (respecting each site’s terms).',
-      'Enrich results and draft a personalized note: “saw you’re on Twilio for agent calls, here’s a 10-line MCP path and $5 credit.”',
-      'Run low-volume, high-signal outreach at roughly 50 outreaches per week.',
-    ],
-    successMetric:
-      'At least 8% reply rate, 3% meeting rate and 1 paid conversion in 30 days (placeholder thresholds to agree on with you).',
-    effort: '10–15 hrs build + ~5 hrs/wk · $0–$50 APIs',
-    risk: 'Deliverability and spam perception are the risk, so keep volume low and the message useful.',
-  },
-  {
-    id: 'H5',
-    code: 'H5',
-    title: 'Launch plus NYC density',
-    category: 'distribution',
-    priorityRank: 5,
-    timeframe: '2-week launch kit',
-    hypothesis:
-      'A coordinated Product Hunt, Show HN and X launch, plus two NYC agentic meetups, will raise awareness among the right builders more cheaply than paid ads at this stage.',
-    whyIBelieveIt:
-      'I found no clear PH or HN launch, the NYC agentic events calendar is active, and the company is NYC-based.',
-    sources: [
-      {
-        label: 'NYC Agentic Events',
-        url: 'https://superpowerdaily.com/events/cities/new-york-ny',
-      },
-    ],
-    experimentSteps: [
-      'Assemble a two-week launch kit (assets, hunter, demo account).',
-      'Coordinate Product Hunt on launch day and Show HN the same week.',
-      'Founders + GTM attend 1–2 NYC events with a live “text this agent” demo.',
-    ],
-    successMetric:
-      'Any one of: 500 PH upvotes, 200 HN points, or 100 launch-week signups (placeholder thresholds), gated on an activation metric.',
-    effort: '25 hrs + optional swag',
-    risk: 'A launch spike can be low quality, so gate success on an activation metric.',
-  },
-  {
     id: 'H6',
     code: 'H6',
-    title: 'Self-serve activation: first call in under 10 minutes',
+    title: 'Protect and raise a decent (~25% paying) conversion rate',
     category: 'activation',
     priorityRank: 1,
     timeframe: '14 days',
     hypothesis:
-      'Cutting time to first successful call or SMS (especially clarifying the 10DLC path versus the voice path) may lift signup-to-paid more than adding top-of-funnel traffic. It also matters for Primary B/C: a platform trial that stalls before a first call is a lost evaluation, so the same fix protects the higher-value segment.',
+      'At 7,500 customers and ~25% paying (TechCrunch Dec 9), AgentPhone already has a strong developer conversion baseline. Instrumenting time-to-first-call and clarifying hosted vs. webhook vs. 48h 10DLC onboarding will protect that ~25% rate through post-seed traffic and lift it higher.',
     whyIBelieveIt:
-      'The docs split instant inbound from outbound SMS registration, and the hosted agent removes webhook setup. This is a hypothesis to test against your funnel data, not a finding.',
+      'Dec 9 press coverage and the Dec 10 seed post bring high-volume top-of-funnel visitors right when 2 founders are shipping product. Without source-tagged activation tracking and clear instant-voice vs. 48h-10DLC expectations, press traffic often pulls conversion rates down.',
     sources: [
-      { label: 'Docs Usage', url: 'https://docs.agentphone.to/usage' },
-      { label: 'AgentPhone Pricing', url: 'https://agentphone.ai/pricing' },
+      {
+        label: 'TechCrunch (7.5k / ~25% paid)',
+        url: 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/',
+      },
+      { label: 'Seed Post (~48h approvals)', url: 'https://agentphone.ai/blog/seed-round' },
+      { label: 'llms.txt (Voice Modes)', url: 'https://agentphone.ai/llms.txt' },
     ],
     experimentSteps: [
-      'Instrument the full activation funnel with the founders.',
-      'A/B test the homepage between “Call in 60s (hosted)” and “Bring your webhook”.',
-      'Add a 10DLC checklist and send a 24-hour nudge if no number has been bought.',
+      'Instrument signup -> number provisioned -> first live call/SMS -> card-on-file segmented by acquisition source (press vs. MCP vs. outbound).',
+      'Surface a 60-second hosted "call your phone now" path alongside the custom webhook/SIP path.',
+      'Add an automated 24h nudge showing exact 48h 10DLC status for accounts with a number but zero outbound messages.',
     ],
     successMetric:
-      'A 20% relative lift in signup to first call or SMS within 14 days (placeholder, to agree on once we see the baseline).',
+      'Keep post-seed paid conversion at or above the ~25% baseline and lift signup-to-first-live-call by 15–20% relative over 14 days (thresholds to align on call).',
     effort: '15–20 hrs (joint with founders)',
-    risk: 'Needs product access, so it runs as a joint experiment with the founders.',
+    risk: 'Requires product funnel access; runs jointly with Manav & Meet without slowing core infra hires.',
+  },
+  {
+    id: 'H1',
+    code: 'H1',
+    title: 'GEO & SEO: close the ChatGPT (1/10) and Twilio Agent Connect gaps',
+    category: 'distribution',
+    priorityRank: 2,
+    timeframe: '14 days',
+    hypothesis:
+      'AgentPhone already ranks in 27/60 GEO responses and ships llms.txt plus /compare pages, yet ChatGPT mentions AgentPhone in only 1/10 prompts (Q6 only) and Grok web search returns 0/10 own-domain hits. Updating /vs/twilio for Twilio Agent Connect and targeting ChatGPT retrieval sources will convert comparison intent.',
+    whyIBelieveIt:
+      'Live audit (Card 1) proved 6/6 visibility on MCP (Q6) but 1/10 on ChatGPT, 0/6 on Q10 (voice startup infra), and 1/6 on SMS/calls (Q4/Q5). Meanwhile agentphone.ai/vs/twilio (Nov 18) does not yet cover Twilio Agent Connect cited in TechCrunch.',
+    sources: [
+      { label: 'agentphone.ai/vs/twilio', url: 'https://agentphone.ai/vs/twilio' },
+      { label: 'agentphone.ai/llms.txt', url: 'https://agentphone.ai/llms.txt' },
+      {
+        label: 'TechCrunch (Twilio Agent Connect)',
+        url: 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/',
+      },
+    ],
+    experimentSteps: [
+      'Publish the updated Twilio + Twilio Agent Connect comparison (drafted in Card 1) plus dedicated Q4/Q5 SMS & Voice Agent quickstarts.',
+      'Add structured FAQ schema and direct benchmark tables to /vs/twilio, /vs/telnyx, and SIP trunking docs (LiveKit/Pipecat/Vapi).',
+      'Rerun the exact 10-prompt × 6-tool GEO panel 3–4 days post-seed and again at Day 14 to track ChatGPT & Q3/Q10 lift without claiming causation.',
+    ],
+    successMetric:
+      'Move ChatGPT mentions from 1/10 to ≥4/10 and lift Q3/Q4/Q5/Q10 combined mentions from 4/24 to ≥10/24 within 14 days of shipping.',
+    effort: '20 hrs · $0',
+    risk: 'Search indexing lags; pair on-site pages with third-party GitHub/MCP citations that ChatGPT retrieves faster.',
+  },
+  {
+    id: 'H4',
+    code: 'H4',
+    title: 'Signal-based outbound: ~50 high-signal accounts/week',
+    category: 'outbound',
+    priorityRank: 3,
+    timeframe: '30 days (~50/wk)',
+    hypothesis:
+      'Pulling live triggers from GitHub orgs (Twilio/Telnyx/Linq splits), Ashby Voice AI job posts, and YC hiring tags catches Primary B/C teams right when 10DLC, sub-accounts, or multi-channel webhooks hurt — generating founder demos without cold spam.',
+    whyIBelieveIt:
+      'Live prototype (scripts/signal_scanner.mjs, Card 2) already returned 48 company triggers in one pass, including GetStream/Agents splitting Telnyx + Linq and Owner.com/Simple AI/Phonely hiring on LiveKit, SIP, and Twilio.',
+    sources: [
+      { label: 'YC Directory', url: 'https://www.ycombinator.com/companies' },
+      { label: 'GetStream/Agents', url: 'https://github.com/GetStream/Agents' },
+      { label: 'Sub-Accounts Blog', url: 'https://agentphone.ai/blog/sub-accounts-multi-tenant-sms' },
+    ],
+    experimentSteps: [
+      'Run scripts/signal_scanner.mjs weekly across GitHub org dependencies, Ashby/Greenhouse Voice AI JDs, and YC batches.',
+      'Hand-verify every shortlisted row (keeping only US/CA/UK or SIP-fit accounts) and send a two-line pitch offering a $5 sandbox or connector PR.',
+      'Track reply and meeting rates per signal source (GitHub vs. Job Post vs. YC) at ~50 accounts/week.',
+    ],
+    successMetric:
+      '≥10% positive reply rate and 4–6 qualified founder calls per 100 hand-verified companies over 30 days (baseline to calibrate with founders).',
+    effort: 'Scanner v1 built · ~5 hrs/wk verification & outreach',
+    risk: 'Spam perception if automated outreach skips manual review; enforce human verification before sending.',
+  },
+  {
+    id: 'H2',
+    code: 'H2',
+    title: 'Ecosystem PRs & one copy-paste SIP + MCP starter kit',
+    category: 'distribution',
+    priorityRank: 4,
+    timeframe: '14 days',
+    hypothesis:
+      'Shipping an AgentPhone provider PR or example inside active voice SDKs (Patter, Pipecat, Cloudflare Agents, GetStream/Agents) alongside one production starter repo turns open-source builders (Feeder A) into Primary B/C pipeline.',
+    whyIBelieveIt:
+      'AgentPhone-AI already ships agentphone-mcp (134★) and CrewAI/OpenAI/Chat-SDK adapters, while high-star voice SDKs (Pipecat 17.6k★, GetStream 8.2k★, Patter 1.1k★) still list Twilio, Telnyx, and Plivo without AgentPhone.',
+    sources: [
+      { label: 'AgentPhone-AI GitHub', url: 'https://github.com/AgentPhone-AI' },
+      { label: 'PatterAI/Patter', url: 'https://github.com/PatterAI/Patter' },
+    ],
+    experimentSteps: [
+      'Submit open-source AgentPhone connector PRs/examples to Patter, Pipecat examples, and GetStream/Agents.',
+      'Publish one end-to-end SIP + SMS/iMessage follow-up template with a 60-second walkthrough video.',
+      'Tag every GitHub/README link with UTM parameters to measure signups and paid conversion.',
+    ],
+    successMetric:
+      '2+ merged ecosystem examples/PRs and ≥40 attributed signups in 14 days.',
+    effort: '15–20 hrs',
+    risk: 'PR review timing depends on maintainers; ship standalone starter repo in parallel.',
+  },
+  {
+    id: 'H5',
+    code: 'H5',
+    title: 'Post-seed launch kit: Show HN + Product Hunt + SF/NYC demos',
+    category: 'distribution',
+    priorityRank: 5,
+    timeframe: '2 weeks (after baseline)',
+    hypothesis:
+      'Following the Dec 9–10 seed announcement with a Show HN ("Agents sign themselves up for a phone number via prompt") and Product Hunt push — once funnel tracking is live — converts press momentum into builder signups.',
+    whyIBelieveIt:
+      'With self-signup (/v0/agent/sign-up) and 50M+ calls/texts in 30 days, a live "call/text this agent" launch demo converts Dec 9–10 press momentum into hands-on builder trials.',
+    sources: [
+      { label: 'Seed Post (Dec 10)', url: 'https://agentphone.ai/blog/seed-round' },
+      { label: 'NYC Agentic Events', url: 'https://superpowerdaily.com/events/cities/new-york-ny' },
+    ],
+    experimentSteps: [
+      'Prepare launch assets anchored on a live "call/text this agent in 10 seconds" sandbox.',
+      'Coordinate Show HN and Product Hunt launch once H6 activation tracking is live.',
+      'Pair with 1–2 SF or NYC agentic builder nights for direct founder demos.',
+    ],
+    successMetric:
+      '100+ launch-week signups maintaining ≥20% first-call activation (gated on quality, not raw upvotes).',
+    effort: '20 hrs',
+    risk: 'Traffic spikes without H6 guardrails can depress conversion rate — sequence after H6 tracking.',
+  },
+  {
+    id: 'H3',
+    code: 'H3',
+    title: 'Platform partnerships: co-sell & sub-account embeds (Parallel)',
+    category: 'outbound',
+    priorityRank: 6,
+    parallelTrack: true,
+    timeframe: 'Parallel from Day 1 (>2 wk cycle)',
+    hypothesis:
+      'Running parallel partnership outreach to 25 vertical AI & voice platforms (Primary B) — pitching isolated sub-accounts, ~48h 10DLC compliance, and SIP trunking — produces the highest ACV for founder-led closes.',
+    whyIBelieveIt:
+      'Manav & Meet already proved enterprise appetite (public real estate company + large HR platform in Dec 10 seed post) and sub-accounts sit natively in the API. Ranked #6 in 30-day ranking only because partner close cycles exceed 14 days — outreach runs in parallel from Day 1.',
+    sources: [
+      { label: 'Sub-Accounts Guide', url: 'https://agentphone.ai/blog/sub-accounts-multi-tenant-sms' },
+      { label: 'Seed Post (Dec 10)', url: 'https://agentphone.ai/blog/seed-round' },
+    ],
+    experimentSteps: [
+      'Build a 1-page partner brief covering sub-account isolation, ~48h 10DLC SLA, and SIP pricing (0.374¢ in / 1.98¢ out).',
+      'Pull 25 target platforms from signal_scanner.mjs (e.g. Speko, ShortLoop, Simple AI, Clarion, Owner.com).',
+      'Run founder-assisted outreach targeting 5 architecture calls and 1 live sub-account pilot in 30 days.',
+    ],
+    successMetric:
+      '5 partner architecture calls and ≥1 live sub-account pilot within 30 days.',
+    effort: '15–20 hrs + founder calls',
+    risk: 'Longer enterprise cycle; track pipeline & pilot starts rather than closed ARR in week 2.',
   },
 ];
 
@@ -499,101 +589,134 @@ export const thirtyDayPriorities: PriorityRow[] = [
   {
     priority: 1,
     code: 'H6',
-    experiment: 'H6: activation instrumentation and hosted-path nudge',
+    experiment: 'H6: Protect and raise ~25% paid conversion (instrumentation + 10DLC clarity)',
     impact: 'High',
-    confidence: 'Medium',
+    confidence: 'High',
     ease: 'High',
-    notes: 'Learn what “good” looks like before scaling spend',
+    notes: 'Protect conversion quality as Dec 9–10 seed press drives new top-of-funnel traffic',
   },
   {
     priority: 2,
-    code: 'H2',
-    experiment: 'H2: starter kit plus Show HN and X',
+    code: 'H1',
+    experiment: 'H1: GEO & SEO sprint (Twilio Agent Connect draft + ChatGPT gap)',
     impact: 'High',
-    confidence: 'Medium',
+    confidence: 'High',
     ease: 'High',
-    notes: 'Shows technical agency immediately',
+    notes: 'Draft already built in Card 1; targets 1/10 ChatGPT & 0/10 search snippet gaps',
   },
   {
     priority: 3,
-    code: 'H1',
-    experiment: 'H1: three SEO and GEO pages',
-    impact: 'Medium',
-    confidence: 'High',
+    code: 'H4',
+    experiment: 'H4: Signal-based outbound (~50 verified accounts/week)',
+    impact: 'High',
+    confidence: 'Medium',
     ease: 'High',
-    notes: 'Compounds and feeds LLMs',
+    notes: 'Scanner v1 already live (48 signals pulled, 10 verified in Card 2)',
   },
   {
     priority: 4,
-    code: 'H4',
-    experiment: 'H4: outbound script v1 (50 a week)',
+    code: 'H2',
+    experiment: 'H2: Open-source voice SDK PRs (Patter, Pipecat, Stream) + starter kit',
     impact: 'Medium',
     confidence: 'Medium',
-    ease: 'Medium',
-    notes: 'Pipeline for founder calls',
+    ease: 'High',
+    notes: 'High-leverage dev distribution feeding Primary B/C teams',
   },
   {
     priority: 5,
     code: 'H5',
-    experiment: 'H5: Product Hunt plus an NYC event',
-    impact: 'High',
+    experiment: 'H5: Post-seed Show HN / Product Hunt + SF & NYC builder demos',
+    impact: 'Medium',
     confidence: 'Low',
     ease: 'Medium',
-    notes: 'After the kit and an activation baseline exist',
+    notes: 'Runs after H6 tracking is live so launch traffic is properly measured',
   },
   {
     priority: 6,
     code: 'H3',
-    experiment: 'H3: partner outreach list (25)',
+    experiment: 'H3: Platform partnerships (25 targets — runs in parallel from Day 1)',
     impact: 'High',
     confidence: 'Medium',
     ease: 'Low',
-    notes: 'Highest-ACV segment (Primary B); ranked #6 only for longer sales cycle — runs in parallel',
+    notes: 'Highest ACV; listed #6 only due to >14d enterprise cycle — executes continuously from Day 1',
   },
 ];
 
 export const weeklyExecutionPlan = [
   {
     phase: 'Weeks 1 & 2',
-    subtitle: 'Instrument, unblock activation, ship technical assets',
+    subtitle: 'Protect ~25% conversion, ship GEO fixes, start outbound & partner outreach in parallel',
     items: [
-      'Define activation with the founders',
-      'Ship funnel instrumentation & 24h nudge (H6)',
-      'Publish the copy-paste MCP starter kit & 60s demo (H2)',
-      'Draft the three SEO and GEO comparison pages (H1)',
+      'Instrument activation by source & clarify hosted vs. webhook + 48h 10DLC flow (H6)',
+      'Publish Twilio + Agent Connect comparison draft & rerun GEO baseline Day 3–4 (H1)',
+      'Start ~50/wk verified signal outbound from scripts/signal_scanner.mjs (H4)',
+      'Open first 10 platform partner threads in parallel from Day 1 (H3)',
     ],
   },
   {
     phase: 'Weeks 3 & 4',
-    subtitle: 'Launch, run signal outbound, open partner pipeline',
+    subtitle: 'Ship SDK PRs, amplify post-seed launch, convert outbound & partners to pilots',
     items: [
-      'Run the Python outbound script at ~50/wk (H4)',
-      'Launch on Product Hunt and Show HN (H5)',
-      'Attend one NYC agentic meetup with live “text this agent” demo (H5)',
-      'Start the first 25 platform partner conversations (H3)',
+      'Submit AgentPhone connectors to Patter, Pipecat, and GetStream/Agents (H2)',
+      'Rerun Day 14 GEO panel to measure ChatGPT & Q3/Q10 shift (H1)',
+      'Execute Show HN / Product Hunt push + SF/NYC live agent demo (H5)',
+      'Expand parallel partner pipeline to 25 platforms & convert pilot sub-accounts (H3)',
     ],
   },
 ];
 
+export const openQuestions: SharpQuestion[] = [
+  {
+    id: 'q1',
+    question: 'Where do the ~25% paying accounts cluster today?',
+    whyItMatters:
+      'TechCrunch reported 7,500 customers (~25% paying), and the seed post named public real estate & HR companies — knowing how much revenue comes from Primary B/C platforms vs. Feeder A solo devs vs. Test D iMessage tells us where to point outbound first.',
+  },
+  {
+    id: 'q2',
+    question: 'Which channel drives the bulk of the 50M+ monthly calls & texts?',
+    whyItMatters:
+      'Seeing the split across voice (hosted vs. webhook vs. SIP), SMS, and iMessage shows whether our top GTM wedge should lead with SIP+10DLC reliability or unified multi-channel webhooks.',
+  },
+  {
+    id: 'q3',
+    question: 'Where do the ~75% unpaid accounts actually stall?',
+    whyItMatters:
+      'Before shipping activation changes (H6), knowing whether drop-off happens at webhook setup, ~48h 10DLC registration, or simply exhausting the $5 hobby credit determines the fastest conversion lift.',
+  },
+  {
+    id: 'q4',
+    question: 'How often does Twilio Agent Connect come up on founder sales calls?',
+    whyItMatters:
+      'TechCrunch flagged Twilio Agent Connect directly; hearing what migrating teams say about Trust Hub friction vs. pricing calibrates the Card 1 comparison draft before publishing.',
+  },
+  {
+    id: 'q5',
+    question: 'What is the #1 blocker when pitching sub-accounts to platform partners (H3)?',
+    whyItMatters:
+      'Understanding whether vertical AI platforms hesitate on per-minute rates, HIPAA/BAA compliance, or migration effort tells us what partner collateral and sandbox flow to build on Day 1.',
+  },
+];
+
 export const callAgenda = {
-  headline: 'What I’d like to discuss in 15 minutes',
+  headline: 'What I’d like to cover in 15 minutes',
   narrative:
-    'I’d like to map which of your actual paying customers sit in Primary (B/C), Feeder (A), or iMessage Test (D), pressure-test which bottleneck is real (awareness, activation, or 10DLC compliance), and pick one 14-day experiment to run first with clear instrumentation.',
+    'With 7,500 customers (~25% paying), 50M+ calls/texts in the last 30 days, and a team of 2 hiring your first engineers, I’d like to validate where paying revenue sits, pick the sharpest signal-outbound ICP, and agree on one 14-day experiment to run first.',
   slots: [
     {
       time: '00–05 min',
-      title: 'Validate paying ICP vs. outside-in slice',
-      detail: 'Which paying customers map to B/C platforms, Feeder A, or D iMessage',
+      title: 'Calibrate paying ICP & ~25% conversion mix',
+      detail: 'Where revenue clusters across Primary B/C platforms, Feeder A devs, and Test D iMessage',
     },
     {
       time: '05–10 min',
-      title: 'Pressure-test the real bottleneck',
-      detail: 'Awareness vs hosted/webhook stall vs 10DLC SMS friction',
+      title: 'Review Card 1 (GEO) & Card 2 (Outbound) targets',
+      detail: 'Sanity-check the Twilio Agent Connect draft and top 10 verified outbound companies',
     },
     {
       time: '10–15 min',
-      title: 'Pick one 14-day experiment to run first',
-      detail: 'Agree on success metric, instrumentation, and Q1 primary wedge',
+      title: 'Pick one 14-day experiment & success bar',
+      detail: 'Align on instrumentation, weekly outbound cadence, and parallel partner list',
     },
   ],
 };

@@ -9,7 +9,7 @@ function RatingBadge({ level }: { level: 'High' | 'Medium' | 'Low' }) {
   const styles = {
     High: 'border-[#26b65a]/35 bg-[#26b65a]/15 text-[#4ade80]',
     Medium: 'border-white/15 bg-white/[0.06] text-zinc-200',
-    Low: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+    Low: 'border-white/10 bg-[#16161a] text-zinc-400',
   }[level];
 
   return (

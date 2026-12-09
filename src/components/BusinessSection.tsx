@@ -1,5 +1,10 @@
-import { ExternalLink, Layers, ShieldCheck } from 'lucide-react';
-import { businessOverview, differentiators } from '../data/briefData';
+import { ExternalLink, Layers, ShieldCheck, TrendingUp } from 'lucide-react';
+import {
+  businessOverview,
+  differentiators,
+  seedSources,
+  seedTractionMetrics,
+} from '../data/briefData';
 
 export function BusinessSection() {
   return (
@@ -78,17 +83,36 @@ export function BusinessSection() {
                 </p>
               </div>
             </div>
+
+            <div className="mt-4 grid gap-3 border-t border-white/[0.08] pt-4 sm:grid-cols-2">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  Seed Investors (Dec 9, 2026)
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                  {businessOverview.investors}
+                </p>
+              </div>
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  Compliance &amp; 2027 Roadmap
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                  {businessOverview.roadmapNote}
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Wedge Positioning Diagram (Explicit Inference) */}
-          <div className="flex flex-col justify-between rounded-xl border border-amber-500/25 bg-[#111114] p-6 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-xl border border-white/15 bg-[#111114] p-6 lg:col-span-5">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-amber-300">
-                  <Layers className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+                  <Layers className="h-3.5 w-3.5 text-[#26b65a]" />
                   Positioning Inference
                 </span>
-                <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
+                <span className="rounded border border-white/15 bg-[#16161a] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
                   INFERENCE
                 </span>
               </div>
@@ -115,6 +139,62 @@ export function BusinessSection() {
             <p className="mt-4 text-xs leading-relaxed text-zinc-300">
               {businessOverview.wedgeInference}
             </p>
+          </div>
+        </div>
+
+        {/* Dec 9 Seed Round & Public Traction Strip */}
+        <div className="mt-8 rounded-xl border border-[#26b65a]/30 bg-[#111114] p-5 sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="h-4 w-4 text-[#26b65a]" />
+              <h3 className="font-display text-base font-semibold text-white sm:text-lg">
+                Dec 9, 2026 Seed Round &amp; Public Traction
+              </h3>
+              <span className="rounded border border-[#26b65a]/30 bg-[#26b65a]/10 px-2 py-0.5 font-mono text-[10px] text-[#4ade80]">
+                LAUNCHED {businessOverview.launched.toUpperCase()}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {seedSources.map((src) => (
+                <a
+                  key={src.url}
+                  href={src.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-400 underline decoration-white/20 underline-offset-2 transition-colors hover:text-[#4ade80]"
+                >
+                  {src.label}
+                  <ExternalLink className="h-2.5 w-2.5" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {seedTractionMetrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#16161a]/80 p-3.5"
+              >
+                <div>
+                  <div className="font-display text-xl font-bold tracking-tight text-white tabular-nums">
+                    {metric.value}
+                  </div>
+                  <div className="mt-0.5 font-mono text-[11px] text-[#4ade80]">{metric.label}</div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">{metric.detail}</p>
+                </div>
+                <a
+                  href={metric.source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2.5 inline-flex items-center gap-1 font-mono text-[10px] text-zinc-400 underline decoration-white/20 underline-offset-2 hover:text-[#4ade80]"
+                >
+                  {metric.source.label}
+                  <ExternalLink className="h-2.5 w-2.5" />
+                </a>
+              </div>
+            ))}
           </div>
         </div>
 

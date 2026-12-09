@@ -1,4 +1,4 @@
-import { AlertCircle, Compass, ExternalLink } from 'lucide-react';
+import { Compass, ExternalLink } from 'lucide-react';
 import { competitorMap, discoveryInsight } from '../data/briefData';
 
 export function MarketMapSection() {
@@ -159,37 +159,20 @@ export function MarketMapSection() {
           ))}
         </div>
 
-        {/* Discovery Surface + Launch Gap Callout */}
-        <div className="mt-6 grid gap-4 lg:grid-cols-12">
-          <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-5 lg:col-span-7">
-            <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4 text-[#26b65a]" />
-              <span className="font-mono text-xs font-medium text-white">
-                How developers seem to discover this category
-              </span>
-              <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
-                OBSERVED + INFERENCE
-              </span>
-            </div>
-            <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
-              {discoveryInsight.observed}
-            </p>
+        {/* Discovery Surface */}
+        <div className="mt-6 rounded-xl border border-white/[0.08] bg-[#111114] p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <Compass className="h-4 w-4 text-[#26b65a]" />
+            <span className="font-mono text-xs font-medium text-white">
+              How developers discover this category (from 60-cell GEO audit)
+            </span>
+            <span className="rounded border border-white/15 bg-[#16161a] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
+              OBSERVED
+            </span>
           </div>
-
-          <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.05] p-5 lg:col-span-5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-amber-300">
-                <AlertCircle className="h-4 w-4" />
-                Potential Surface Gap
-              </span>
-              <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
-                UNVERIFIED
-              </span>
-            </div>
-            <p className="mt-2.5 text-sm leading-relaxed text-zinc-200">
-              {discoveryInsight.unverifiedGap}
-            </p>
-          </div>
+          <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+            {discoveryInsight.observed}
+          </p>
         </div>
       </div>
     </section>

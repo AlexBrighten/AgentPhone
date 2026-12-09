@@ -98,6 +98,11 @@ export function HypothesesSection({
                       <span className="rounded border border-white/10 bg-[#16161a] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
                         Priority #{item.priorityRank}
                       </span>
+                      {item.parallelTrack && (
+                        <span className="rounded border border-[#26b65a]/35 bg-[#26b65a]/10 px-2 py-0.5 font-mono text-[10px] text-[#4ade80]">
+                          PARALLEL DAY 1
+                        </span>
+                      )}
                     </div>
 
                     <span className="font-mono text-[11px] text-zinc-400">{item.timeframe}</span>
@@ -161,30 +166,28 @@ export function HypothesesSection({
                       <button
                         type="button"
                         onClick={() => setShowH4Pipeline((prev) => !prev)}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5 font-mono text-[11px] text-sky-300 transition-colors hover:bg-sky-500/20"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#26b65a]/35 bg-[#26b65a]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#4ade80] transition-colors hover:bg-[#26b65a]/20"
                       >
                         <Terminal className="h-3.5 w-3.5" />
                         {showH4Pipeline
-                          ? 'Hide Python signal pipeline'
-                          : 'Inspect H4 Python signal pipeline'}
+                          ? 'Hide signal scanner command'
+                          : 'Inspect H4 signal scanner (live in Card 2)'}
                       </button>
 
                       {showH4Pipeline && (
                         <div className="mt-2.5 rounded-lg border border-white/10 bg-[#09090b] p-3.5 font-mono text-[11px] leading-relaxed text-zinc-300">
                           <div className="text-zinc-500">
-                            # Signal-based outbound architecture (~50/wk, respects site terms)
+                            # Implemented in scripts/signal_scanner.mjs (48 raw → 10 verified in /outbound-engine)
                           </div>
                           <div className="mt-1 text-emerald-400">
-                            sources = [github_code_search(twilio|telnyx), public_voice_ai_jobs,
-                            yc_directory]
+                            $ node scripts/signal_scanner.mjs
                           </div>
                           <div className="mt-1 text-zinc-300">
-                            enriched = enrich_company_context(sources)
+                            sources = [ashby_voice_ai_jobs, github_org_twilio_telnyx, yc_hiring_voice]
                           </div>
                           <div className="mt-2 rounded border border-white/[0.08] bg-[#111114] p-2.5 text-zinc-200">
-                            <span className="text-zinc-500">draft_note: </span>
-                            “saw you’re on Twilio for agent calls, here’s a 10-line MCP path and $5
-                            credit.”
+                            <span className="text-zinc-500">example_pitch: </span>
+                            “Saw GetStream/Agents splits Telnyx (SMS) and Linq (iMessage). AgentPhone unifies both plus voice behind one webhook.”
                           </div>
                         </div>
                       )}

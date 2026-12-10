@@ -78,7 +78,7 @@ export function CallCtaBlock({ id = 'call' }: CallCtaBlockProps) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#26b65a] px-4 py-2 text-sm font-semibold text-[#052e16] transition-colors hover:bg-[#2ed068]"
               >
-                Book 15 min
+                Schedule time to discuss
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             )}

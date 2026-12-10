@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight, HelpCircle } from 'lucide-react';
 import { BusinessSection } from '../components/BusinessSection';
 import { CallCtaBlock } from '../components/CallCtaBlock';
-import { CopyLinkButton } from '../components/CopyLinkButton';
 import { HypothesesSection } from '../components/HypothesesSection';
 import { IcpFunnelSection } from '../components/IcpFunnelSection';
 import { MarketMapSection } from '../components/MarketMapSection';
@@ -58,12 +57,9 @@ export function PlaybookPage({ onNavigate }: PlaybookPageProps) {
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to overview
             </a>
-            <div className="flex items-center gap-2">
-              <span className="rounded border border-white/10 bg-[#111114] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
-                Updated Dec 10, 2026
-              </span>
-              <CopyLinkButton compact />
-            </div>
+            <span className="rounded border border-white/10 bg-[#111114] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
+              Updated Dec 10, 2026
+            </span>
           </div>
 
           <span className="mt-6 block font-mono text-xs uppercase tracking-widest text-[#26b65a]">

@@ -1,11 +1,6 @@
 /**
- * Personalize these fields before deploying and sharing with Manav & Meet.
- * Leave bookingUrl, email, or socials empty if you only want the direct
- * "15-min call agenda" + "Copy agenda" workflow, or populate them to
- * wire up instant Cal.com / Calendly / email / X / GitHub / LinkedIn links.
- *
- * Ground rule: No personal location, relocation, or availability claims are included
- * unless you choose to add them here.
+ * Candidate profile & links referenced across navbar, agenda CTA, command palette, and footer.
+ * No personal location, relocation, or availability claims are included.
  */
 export interface ProofPoint {
   label: string;
@@ -18,15 +13,16 @@ export interface CandidateProfile {
   roleTitle: string;
   preparedFor: string;
   researchDate: string;
+  portfolioUrl: string;
   /** Direct Cal.com or Calendly 15-min link, e.g. "https://cal.com/your-handle/15min" */
   bookingUrl: string;
-  /** Optional direct email, e.g. "you@domain.com" */
+  /** Direct email */
   email: string;
-  /** Optional X/Twitter URL, e.g. "https://x.com/yourhandle" */
+  /** X/Twitter URL */
   xUrl: string;
-  /** Optional GitHub URL, e.g. "https://github.com/yourhandle" */
+  /** GitHub URL */
   githubUrl: string;
-  /** Optional LinkedIn URL */
+  /** LinkedIn URL */
   linkedinUrl: string;
   /** Three short proof points tied directly to the Founding GTM Engineer role */
   proofPoints: [ProofPoint, ProofPoint, ProofPoint];
@@ -35,15 +31,16 @@ export interface CandidateProfile {
 }
 
 export const candidateProfile: CandidateProfile = {
-  name: 'Founding GTM Engineer Candidate',
+  name: 'Alex Job A',
   roleTitle: 'Founding GTM Engineer',
   preparedFor: 'Manav Modi & Meet Modi',
   researchDate: 'Dec 10, 2026',
+  portfolioUrl: 'https://alexjobbrighten.vercel.app',
   bookingUrl: '',
-  email: '',
-  xUrl: '',
-  githubUrl: '',
-  linkedinUrl: '',
+  email: 'alexjoba.dev@gmail.com',
+  xUrl: 'https://x.com/alex_brighten',
+  githubUrl: 'https://github.com/AlexBrighten',
+  linkedinUrl: 'https://linkedin.com/in/alexjob3606',
   proofPoints: [
     {
       label: '01 · GEO + Search Measurement',

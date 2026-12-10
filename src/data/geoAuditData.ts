@@ -27,6 +27,9 @@ export interface GeoCaptureRow {
 
 export interface GeoFinding {
   id: string;
+  num: string;
+  theme: 'emerald' | 'cyan' | 'amber';
+  tag: string;
   headline: string;
   stat: string;
   detail: string;
@@ -103,30 +106,37 @@ export const geoPrompts: GeoPrompt[] = [
 export const geoFindings: GeoFinding[] = [
   {
     id: 'finding-1',
-    headline: 'Mentioned in 27 of 60 responses overall — strong in Claude/Grok, 1 of 10 on ChatGPT',
-    stat: '27 / 60 (45.0%) · ChatGPT: 1 / 10',
+    num: '01',
+    theme: 'cyan',
+    tag: 'Assistant Coverage Gap',
+    headline: 'Rarely shows up on ChatGPT',
+    stat: 'ChatGPT: 1 / 10',
     detail:
-      'Across 60 responses (6 tools × 10 prompts, Dec 8–10, 2026), AgentPhone appeared in 27 of 60 answers (17 of 40 across ChatGPT, Claude, Perplexity, and Google Gemini) and ranked #1 or co-#1 in 9 responses. Visibility peaks in Claude (7/10), Grok (7/10), and Perplexity (5/10), but drops to 1 of 10 on ChatGPT (Q6 only — 0 of 9 outside MCP).',
-    nextMove:
-      'Target ChatGPT web-search retrieval surfaces first: structured comparison tables, third-party developer benchmarks, and clear Q&A blocks on Q1–Q5 and Q7–Q10.',
+      'AgentPhone appeared in only 1 of 10 ChatGPT answers. Other assistants, such as Claude and Grok, mentioned it much more often.',
+    nextMove: "Add clear comparison tables and Q&As that answer buyers' questions.",
   },
   {
     id: 'finding-2',
-    headline: '6 of 6 on MCP and 5 of 6 on API roundups, with 11 of 33 linked answers citing official URLs',
-    stat: 'Q6: 6/6 · Q2: 5/6 · Citations: 11/33',
+    num: '02',
+    theme: 'emerald',
+    tag: 'MCP Discovery Strength',
+    headline: 'Strong on MCP',
+    stat: 'Q6 (MCP): 6 / 6',
     detail:
-      'AgentPhone appeared in 6 of 6 tools on Q6 ("MCP server that gives an agent a phone number") and 5 of 6 on Q2 ("best phone number API"). Across the 33 responses that included clickable links, official AgentPhone pages (agentphone.ai, agentphone.app) or official MCP packages (github.com/AgentPhone-AI/agentphone-mcp, npm) were cited in 11 of 33 (9 of 33 citing agentphone.ai / agentphone.app).',
-    nextMove:
-      'Replicate what worked for Q6 (structured llms.txt + official repo/registry docs + explicit channel specs) across SMS, calling, and voice startup infrastructure pages.',
+      'All 6 assistants mentioned AgentPhone when asked for a phone number MCP server.',
+    nextMove: 'Try the same clear docs and feature details for SMS and calling.',
   },
   {
     id: 'finding-3',
-    headline: 'SMS, Phone Calls, Twilio Alternatives, and Voice Startup Infra belong to incumbents',
-    stat: 'Q4: 1/6 · Q5: 1/6 · Q3: 2/6 · Q10: 0/6',
+    num: '03',
+    theme: 'amber',
+    tag: 'Voice Startup Infra Gap',
+    headline: 'Weak for voice startups',
+    stat: 'Q10 (Infra): 0 / 6',
     detail:
-      'On Q10 ("Which phone infrastructure should a voice AI startup use?"), AgentPhone appeared in 0 of 6 tools. On Q4 (SMS) and Q5 (phone calls), AgentPhone appeared in 1 of 6 each with 0 URL citations. On Q3 (Twilio alternatives), 2 of 6. Across the 60 raw captures, competitors dominate non-MCP prompts: Twilio is named in 40 of 60 competitor lists (42 of 60 including prompt/URL links), Telnyx in 39 of 60, Vapi in 30 of 60, and Retell in 29 of 60.',
+      'None of the assistants suggested AgentPhone when asked what phone setup a voice AI startup should use.',
     nextMove:
-      'Publish the updated Twilio + Twilio Agent Connect comparison (drafted below) and add SIP-trunking landing pages targeting Vapi, Retell, and LiveKit builders.',
+      'Publish pages showing how AgentPhone works with tools like Vapi, Retell and LiveKit.',
   },
 ];
 
@@ -143,7 +153,7 @@ export const geoCompetitorFrequency = [
 ];
 
 export const twilioDraftPage = {
-  statusLabel: 'DRAFT · READY TO PUBLISH',
+  statusLabel: 'Draft idea',
   targetUrl: '/vs/twilio-agent-connect (or refresh of agentphone.ai/vs/twilio)',
   targetPrompts: ['Q3: Best Twilio alternatives for AI agents', 'Q4: Send & receive SMS', 'Q10: Voice AI startup infra'],
   title: 'AgentPhone vs. Twilio & Twilio Agent Connect (2026): What Changes When an Agent Owns the Number',

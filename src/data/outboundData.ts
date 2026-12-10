@@ -23,7 +23,7 @@ export const outboundMeta = {
   scriptPath: 'scripts/signal_scanner.mjs',
   runCommand: 'node scripts/signal_scanner.mjs',
   scopeRule:
-    'Public company-level buying triggers only. Full 48-row raw export and individual contact enrichment are intentionally kept off this public page for the 15-minute call.',
+    'This page shows company information only. We can go through the full list on a call.',
 };
 
 export const signalDefinitions: {
@@ -32,28 +32,26 @@ export const signalDefinitions: {
   endpoint: string;
   howItWorks: string;
 }[] = [
-  {
-    type: 'github_repo',
-    label: 'Public GitHub Orgs',
-    endpoint: 'api.github.com/search/repositories + /readme',
-    howItWorks:
-      'Queries non-fork organization repos integrating Twilio, Telnyx, SIP, or Linq alongside voice/agent/MCP keywords, then inspects README text to exclude curated awesome-lists.',
-  },
-  {
-    type: 'job_post',
-    label: 'Open Voice AI Jobs',
-    endpoint: 'api.ashbyhq.com/posting-api/job-board/{slug}',
-    howItWorks:
-      'Scans public Ashby job boards of AI voice and vertical AI teams, scoring engineering, PM, and GTM postings that explicitly name Twilio, Telnyx, LiveKit, SIP, or telephony reliability.',
-  },
-  {
-    type: 'yc_directory',
-    label: 'YC Directory Tags',
-    endpoint: 'yc-oss.github.io/api/companies/all.json',
-    howItWorks:
-      'Filters active YC companies (W23–F26) marked isHiring=true whose descriptions target phone calls, voice AI, or AI receptionists, excluding direct telephony competitors.',
-  },
-];
+    {
+      type: 'github_repo',
+      label: 'GitHub',
+      endpoint: 'api.github.com/search/repositories + /readme',
+      howItWorks:
+        'I looked for company projects that use phone or messaging tools, then read their README files.',
+    },
+    {
+      type: 'job_post',
+      label: 'Job posts',
+      endpoint: 'api.ashbyhq.com/posting-api/job-board/{slug}',
+      howItWorks: 'I looked for companies hiring people to work on voice AI.',
+    },
+    {
+      type: 'yc_directory',
+      label: 'YC list',
+      endpoint: 'yc-oss.github.io/api/companies/all.json',
+      howItWorks: 'I looked for hiring startups that work on phone calls.',
+    },
+  ];
 
 export const verifiedOutboundRows: OutboundSignalRow[] = [
   {

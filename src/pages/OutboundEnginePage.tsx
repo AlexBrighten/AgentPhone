@@ -3,6 +3,8 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
+  ChevronUp,
   Code2,
   Copy,
   ExternalLink,
@@ -10,7 +12,6 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import scannerSource from '../../scripts/signal_scanner.mjs?raw';
-import { CopyLinkButton } from '../components/CopyLinkButton';
 import {
   outboundMeta,
   signalDefinitions,
@@ -25,9 +26,9 @@ interface OutboundEnginePageProps {
 }
 
 const signalLabels: Record<OutboundSignalType, string> = {
-  github_repo: 'GitHub Repo',
-  job_post: 'Voice AI Job Post',
-  yc_directory: 'YC Directory',
+  github_repo: 'GitHub',
+  job_post: 'Job posts',
+  yc_directory: 'YC list',
 };
 
 export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
@@ -35,6 +36,7 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
   const [confidenceFilter, setConfidenceFilter] = useState<'all' | OutboundConfidence>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showCode, setShowCode] = useState(false);
+  const [showAllCompanies, setShowAllCompanies] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
 
@@ -59,6 +61,17 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
     });
   }, [typeFilter, confidenceFilter, searchQuery]);
 
+  const visibleRows = showAllCompanies ? filteredRows : filteredRows.slice(0, 3);
+  const hasMoreRows = filteredRows.length > 3;
+
+  const handleToggleAllCompanies = () => {
+    const next = !showAllCompanies;
+    setShowAllCompanies(next);
+    if (!next) {
+      document.getElementById('company-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const handleCopyPitch = async (id: string, lines: [string, string]) => {
     try {
       await navigator.clipboard.writeText(lines.join('\n\n'));
@@ -81,7 +94,7 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      {/* Top breadcrumb + Copy link */}
+      {/* Top breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <a
           href="/"
@@ -94,60 +107,48 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to overview
         </a>
-        <div className="flex items-center gap-2">
-          <span className="rounded border border-white/10 bg-[#111114] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
-            {outboundMeta.capturedDate}
-          </span>
-          <CopyLinkButton compact />
-        </div>
+        <span className="rounded border border-white/10 bg-[#111114] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
+          {outboundMeta.capturedDate}
+        </span>
       </div>
 
       {/* Header */}
       <header className="mt-6 border-b border-white/[0.08] pb-8">
         <span className="font-mono text-xs uppercase tracking-widest text-[#26b65a]">
-          Card 02 / Signal-Based Outbound Engine
+          Card 02 / Finding possible customers
         </span>
         <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Ten hand-verified companies pulled from public buying signals
+          10 companies that might need AgentPhone
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-          Instead of scraping contact emails, I wrote a zero-dependency script (
-          <code className="rounded bg-[#16161a] px-1.5 py-0.5 font-mono text-xs text-[#4ade80]">
-            {outboundMeta.scriptPath}
-          </code>
-          ) that pulls company-level triggers from public GitHub repos, open Ashby Voice AI jobs,
-          and YC Directory tags — then hand-verified each shortlisted row by reading the underlying
-          README, job description, or company page.
+          I didn&apos;t collect email addresses. Instead, I wrote a script to search public GitHub
+          projects, job posts and YC listings for signs that a company may need phone tools. Then
+          I checked the shortlisted companies by hand.
         </p>
 
         {/* Stat Strip */}
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-4">
-            <div className="font-mono text-2xl font-bold text-white tabular-nums">
-              {outboundMeta.rawScanCount} signals
+            <div className="font-mono text-xl font-bold text-white tabular-nums sm:text-2xl">
+              {outboundMeta.rawScanCount} leads found
             </div>
-            <div className="mt-1 font-mono text-[11px] text-[#4ade80]">
-              Live Dec 10 script run
-            </div>
-            <p className="mt-1 text-xs text-zinc-400">{outboundMeta.rawBreakdown}</p>
+            <p className="mt-1.5 text-xs text-zinc-400">From a search on Dec 10.</p>
           </div>
 
           <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-4">
-            <div className="font-mono text-2xl font-bold text-white tabular-nums">
-              {outboundMeta.shortlistedCount} verified rows
+            <div className="font-mono text-xl font-bold text-white tabular-nums sm:text-2xl">
+              {outboundMeta.shortlistedCount} companies shortlisted
             </div>
-            <div className="mt-1 font-mono text-[11px] text-[#4ade80]">
-              Hand-checked company level
-            </div>
-            <p className="mt-1 text-xs text-zinc-400">
-              Excluded German-only DACH products (outside US/CA/UK) and direct telephony rivals.
+            <p className="mt-1.5 text-xs text-zinc-400">
+              I left out German-only products and direct competitors.
             </p>
           </div>
 
           <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-4">
-            <div className="font-mono text-2xl font-bold text-white tabular-nums">0 private fields</div>
-            <div className="mt-1 font-mono text-[11px] text-zinc-300">Public scope only</div>
-            <p className="mt-1 text-xs text-zinc-400">{outboundMeta.scopeRule}</p>
+            <div className="font-mono text-xl font-bold text-white sm:text-2xl">
+              What&apos;s not shown
+            </div>
+            <p className="mt-1.5 text-xs text-zinc-400">{outboundMeta.scopeRule}</p>
           </div>
         </div>
       </header>
@@ -155,7 +156,7 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
       {/* Method */}
       <section className="border-b border-white/[0.08] py-10">
         <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
-          How the three signals are pulled
+          How I found them
         </h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {signalDefinitions.map((sig, idx) => (
@@ -163,7 +164,7 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
               key={sig.type}
               className="rounded-xl border border-white/[0.08] bg-[#111114] p-5"
             >
-              <div className="font-mono text-[11px] text-[#4ade80]">SIGNAL 0{idx + 1}</div>
+              <div className="font-mono text-[11px] text-[#4ade80]">SOURCE 0{idx + 1}</div>
               <h3 className="mt-1.5 font-display text-base font-semibold text-white">
                 {sig.label}
               </h3>
@@ -179,27 +180,47 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
         <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#111114] p-4 text-xs text-zinc-300">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#26b65a]" />
           <div>
-            <span className="font-mono font-semibold text-white">Boundary rule: </span>
+            <span className="font-mono font-semibold text-white">Note: </span>
             {outboundMeta.scopeRule}
           </div>
         </div>
       </section>
 
       {/* Verified Rows */}
-      <section className="border-b border-white/[0.08] py-10">
+      <section id="company-list" className="border-b border-white/[0.08] py-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
-              10 hand-verified company rows
+              10 companies, checked by hand
             </h2>
             <p className="mt-1 text-xs text-zinc-400">
-              Every row includes its live public source URL, verified signal, confidence rating, and
-              a two-line pitch offering something concrete (connector PR, $5 sandbox, or SIP test).
+              Each one has a source link, why it may fit, and a short sample pitch.
             </p>
           </div>
-          <span className="font-mono text-xs text-zinc-400 tabular-nums">
-            Showing {filteredRows.length} of {verifiedOutboundRows.length} rows
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs text-zinc-400 tabular-nums">
+              Showing {visibleRows.length} of {filteredRows.length} companies
+            </span>
+            {hasMoreRows && (
+              <button
+                type="button"
+                onClick={handleToggleAllCompanies}
+                className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#16161a] px-2.5 py-1 font-mono text-[11px] text-zinc-200 transition-colors hover:border-[#26b65a]/45 hover:text-white"
+              >
+                {showAllCompanies ? (
+                  <>
+                    Collapse all
+                    <ChevronUp className="h-3 w-3" />
+                  </>
+                ) : (
+                  <>
+                    Show all ({filteredRows.length})
+                    <ChevronDown className="h-3 w-3" />
+                  </>
+                )}
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Filters */}
@@ -216,20 +237,20 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
                     : 'border border-white/10 bg-[#16161a] text-zinc-300 hover:border-white/25'
                 }`}
               >
-                {t === 'all' ? 'All signals' : signalLabels[t]}
+                {t === 'all' ? 'All sources' : signalLabels[t]}
               </button>
             ))}
           </div>
 
           <select
-            aria-label="Filter by confidence"
+            aria-label="Filter by fit"
             value={confidenceFilter}
             onChange={(e) => setConfidenceFilter(e.target.value as 'all' | OutboundConfidence)}
             className="rounded-lg border border-white/10 bg-[#16161a] px-3 py-1.5 font-mono text-xs text-zinc-200 focus:border-[#26b65a] focus:outline-none"
           >
-            <option value="all">Confidence: All</option>
-            <option value="verified">Verified only</option>
-            <option value="likely">Likely only</option>
+            <option value="all">Fit: All</option>
+            <option value="verified">Confirmed only</option>
+            <option value="likely">Possible fit only</option>
           </select>
 
           <div className="relative flex-1">
@@ -245,8 +266,13 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
         </div>
 
         {/* Rows Grid */}
-        <div className="mt-5 grid gap-4 lg:grid-cols-2">
-          {filteredRows.map((row) => (
+        <div className="mt-5 grid grid-cols-1 gap-4">
+          {visibleRows.length === 0 ? (
+            <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-6 text-center text-xs text-zinc-400">
+              No matching companies.
+            </div>
+          ) : (
+            visibleRows.map((row) => (
             <article
               key={row.id}
               className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111114] p-5"
@@ -264,7 +290,7 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
                           : 'border-white/15 bg-white/[0.05] text-zinc-300'
                       }`}
                     >
-                      {row.confidence}
+                      {row.confidence === 'verified' ? 'Confirmed' : 'Possible fit'}
                     </span>
                   </div>
                   <span className="font-mono text-[10px] text-zinc-500">{row.capturedDate}</span>
@@ -294,7 +320,7 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
               <div className="mt-4 rounded-lg border border-white/[0.07] bg-[#0b0c0e] p-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                    Two-line pitch
+                    Sample pitch
                   </span>
                   <button
                     type="button"
@@ -320,8 +346,31 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
                 </div>
               </div>
             </article>
-          ))}
+            ))
+          )}
         </div>
+
+        {hasMoreRows && (
+          <div className="mt-5 flex justify-center">
+            <button
+              type="button"
+              onClick={handleToggleAllCompanies}
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#111114] px-4 py-2 font-mono text-xs font-medium text-zinc-200 transition-colors hover:border-[#26b65a]/50 hover:text-white"
+            >
+              {showAllCompanies ? (
+                <>
+                  Collapse all
+                  <ChevronUp className="h-3.5 w-3.5 text-[#4ade80]" />
+                </>
+              ) : (
+                <>
+                  Show all {filteredRows.length} companies (+{filteredRows.length - 3} more)
+                  <ChevronDown className="h-3.5 w-3.5 text-[#4ade80]" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Runnable Code */}
@@ -332,13 +381,11 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
               <div className="flex items-center gap-2">
                 <Code2 className="h-4 w-4 text-[#26b65a]" />
                 <h2 className="font-display text-lg font-semibold text-white">
-                  Re-run the live script yourself
+                  Run the search yourself
                 </h2>
               </div>
               <p className="mt-1 text-xs text-zinc-400">
-                Zero external npm packages required — uses native Node 20+{' '}
-                <code className="font-mono text-zinc-300">fetch</code> against public JSON
-                endpoints.
+                Needs Node 20 or newer. No extra packages.
               </p>
             </div>
 
@@ -365,7 +412,7 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
                 onClick={() => setShowCode((p) => !p)}
                 className="rounded-md bg-[#26b65a] px-3 py-1.5 font-mono text-xs font-semibold text-[#052e16] hover:bg-[#2ed068]"
               >
-                {showCode ? 'Hide source' : `Inspect ${outboundMeta.scriptPath}`}
+                {showCode ? 'Hide script' : 'View script'}
               </button>
             </div>
           </div>
@@ -402,7 +449,7 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
             }}
             className="rounded-lg bg-[#26b65a] px-4 py-2 text-xs font-semibold text-[#052e16] hover:bg-[#2ed068]"
           >
-            Discuss in 15 min
+            Let&apos;s discuss
           </a>
         </div>
       </section>

@@ -330,8 +330,8 @@ export const openQuestions: SharpQuestion[] = [
     whyItMatters:
       'Checks what migrating teams ask about Twilio Agent Connect so your comparison page answers the real objections.',
     source: {
-      label: 'TechCrunch (Twilio Agent Connect)',
-      url: 'https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/',
+      label: 'Twilio Docs (Agent Connect)',
+      url: 'https://www.twilio.com/docs/conversations/agent-connect',
     },
   },
   {

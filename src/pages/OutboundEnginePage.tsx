@@ -409,6 +409,15 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={`/${outboundMeta.scriptPath}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#16161a] px-3 py-1.5 font-mono text-xs text-zinc-200 hover:border-[#26b65a]/45"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                Raw .mjs
+              </a>
               <button
                 type="button"
                 onClick={handleCopyScript}

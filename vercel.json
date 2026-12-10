@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/geo",
+      "destination": "/geo-audit",
+      "permanent": true
+    },
+    {
+      "source": "/outbound",
+      "destination": "/outbound-engine",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

@@ -83,7 +83,7 @@ export function Footer({ onNavigate, onOpenCommandPalette }: FooterProps) {
             </span>
             <span className="hidden text-zinc-600 sm:inline">|</span>
             <span className="hidden text-xs tracking-wider text-zinc-400 sm:inline">
-              FOUNDING GTM ENGINEER · AGENTPHONE
+              APPLICANT, FOUNDING GTM ENGINEER · AGENTPHONE
             </span>
           </div>
 
@@ -243,7 +243,9 @@ export function Footer({ onNavigate, onOpenCommandPalette }: FooterProps) {
         {/* Bottom Legal & Navigation Bar */}
         <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-xs text-zinc-500 sm:flex-row">
           <div>
-            <span className="text-zinc-400">© 2026 {candidateProfile.name} (AlexBrighten)</span>
+            <span className="text-zinc-400">
+              {candidateProfile.name}, applicant for Founding GTM Engineer
+            </span>
             <span className="mx-2 text-zinc-700">·</span>
             <span>Research date: {candidateProfile.researchDate}</span>
           </div>

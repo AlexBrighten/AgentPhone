@@ -4,8 +4,14 @@ export type AppRoute = '/' | '/geo-audit' | '/outbound-engine' | '/playbook';
 
 const VALID_ROUTES = new Set<AppRoute>(['/', '/geo-audit', '/outbound-engine', '/playbook']);
 
+const ROUTE_ALIASES: Record<string, AppRoute> = {
+  '/geo': '/geo-audit',
+  '/outbound': '/outbound-engine',
+};
+
 function normalizeRoute(pathname: string): AppRoute {
   const trimmed = pathname.replace(/\/+$/, '') || '/';
+  if (trimmed in ROUTE_ALIASES) return ROUTE_ALIASES[trimmed];
   return VALID_ROUTES.has(trimmed as AppRoute) ? (trimmed as AppRoute) : '/';
 }
 

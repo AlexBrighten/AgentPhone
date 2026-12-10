@@ -1,0 +1,14 @@
+# Alex Job A — Applicant, Founding GTM Engineer (Work Sample for AgentPhone)
+
+Independent GTM work sample built around AgentPhone (YC P26), covering a 60-response AI visibility audit, a public-signal outbound scanner and 10-company shortlist, and a 30-day experiment plan.
+
+## Pages
+
+- [Overview](https://agentphone-alex.vercel.app/): Summary of the work, headline AI audit numbers (27/60 mentions, 1/10 on ChatGPT, 6/6 on MCP prompt), candidate profile, and direct contact links.
+- [GEO Audit](https://agentphone-alex.vercel.app/geo-audit): 60 live AI assistant responses across ChatGPT, Claude, Perplexity, Gemini, Google AI Mode, and Grok on 10 buying prompts (Dec 8–10, 2026), plus a draft Twilio comparison outline.
+- [Outbound Engine](https://agentphone-alex.vercel.app/outbound-engine): Method for scanning public GitHub repositories, open Ashby Voice AI job boards, and YC company listings alongside 10 hand-verified company pitches and the script source.
+- [30-Day Playbook](https://agentphone-alex.vercel.app/playbook): Concise outside-in notes on AgentPhone's positioning, competitors, target segments, ranked ideas to test, 30-day sprint split, and five open questions sourced to public disclosures.
+
+## Script
+
+- [Signal Scanner](https://agentphone-alex.vercel.app/scripts/signal_scanner.mjs): Zero-dependency Node 20+ ESM script that queries public Ashby job boards, GitHub repositories, and YC company listings.

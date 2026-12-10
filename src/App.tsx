@@ -10,10 +10,10 @@ import { OutboundEnginePage } from './pages/OutboundEnginePage';
 import { PlaybookPage } from './pages/PlaybookPage';
 
 const ROUTE_TITLES = {
-  '/': 'AgentPhone — GTM Work Prepared for Manav & Meet',
-  '/geo-audit': '01 GEO Audit — AgentPhone GTM Work',
-  '/outbound-engine': '02 Signal-Based Outbound — AgentPhone GTM Work',
-  '/playbook': '03 30-Day Playbook — AgentPhone GTM Work',
+  '/': 'Alex Job A, applicant for Founding GTM Engineer — Work for AgentPhone',
+  '/geo-audit': '01 GEO Audit — Alex Job A, applicant for Founding GTM Engineer',
+  '/outbound-engine': '02 Outbound List — Alex Job A, applicant for Founding GTM Engineer',
+  '/playbook': '03 30-Day Playbook — Alex Job A, applicant for Founding GTM Engineer',
 } as const;
 
 export function App() {

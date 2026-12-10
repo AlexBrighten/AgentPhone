@@ -66,7 +66,7 @@ export interface CandidateProfile {
 
 export const candidateProfile: CandidateProfile = {
   name: 'Alex Job A',
-  roleTitle: 'Founding GTM Engineer',
+  roleTitle: 'Applicant, Founding GTM Engineer',
   preparedFor: 'Manav Modi & Meet Modi',
   researchDate: 'Dec 10, 2026',
   portfolioUrl: 'https://alexjobbrighten.vercel.app',
@@ -97,7 +97,7 @@ export const candidateProfile: CandidateProfile = {
     },
   ],
   callAsk: {
-    badge: '15-Minute Call · Founding GTM Engineer',
+    badge: '15-Minute Call · Applicant, Founding GTM Engineer',
     headline: "Can we take 15 minutes to discuss the GTM role?",
     body: "I'm applying for the Founding GTM Engineer role at AgentPhone. I built this audit, outbound script, and 30-day test plan upfront so you can evaluate real output before we talk.",
     availability: [

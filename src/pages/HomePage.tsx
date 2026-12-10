@@ -80,7 +80,7 @@ const workCards: WorkCardItem[] = [
     total: '03',
     theme: 'amber',
     route: '/playbook',
-    pillLeft: '7,500 Users',
+    pillLeft: '7,500 Customers',
     pillRight: '~25% Paid',
     screenCaption: 'GTM Playbook · TechCrunch + Dec 10 Seed Post',
     tiles: [
@@ -94,7 +94,7 @@ const workCards: WorkCardItem[] = [
     tag: 'Post-Seed GTM Strategy',
     title: '30-DAY PLAYBOOK & EXPERIMENT ROADMAP',
     resultLine:
-      'Keep the ~25% paid share across 7,500 users while scaling signups, fix AI answer gaps, and test signal outbound.',
+      'Keep the ~25% paid share across 7,500 customers while scaling signups, fix AI answer gaps, and test signal outbound.',
     ctaLabel: 'EXPLORE 30-DAY PLAYBOOK',
   },
 ];

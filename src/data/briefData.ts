@@ -345,26 +345,3 @@ export const openQuestions: SharpQuestion[] = [
     },
   },
 ];
-
-export const callAgenda = {
-  headline: "What I'd like to cover in 15 minutes",
-  narrative:
-    'With 7,500 customers (about 25% paying) and 50M+ calls and texts in 30 days, here is what 15 minutes covers:',
-  slots: [
-    {
-      time: '5 minutes',
-      title: 'Your paying customers',
-      detail: 'Which customer group brings in the most revenue today.',
-    },
-    {
-      time: '5 minutes',
-      title: 'My audit and company list',
-      detail: 'Walk through the 60 AI answers and the 10 checked companies.',
-    },
-    {
-      time: '5 minutes',
-      title: 'Choose one 2-week test',
-      detail: 'Pick the first experiment to run and agree on the goal.',
-    },
-  ],
-};

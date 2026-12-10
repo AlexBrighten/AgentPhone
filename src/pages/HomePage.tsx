@@ -87,14 +87,14 @@ const workCards: WorkCardItem[] = [
       { value: '$4.5M', label: 'DEC 9 SEED' },
       { value: '50M+', label: '30D CALLS/TEXTS' },
       { value: '~25%', label: 'PAID SHARE' },
-      { value: 'H6 #1', label: 'PROTECT CONV.' },
+      { value: 'TEST #1', label: 'ONBOARDING' },
       { value: '6', label: 'EXPERIMENTS' },
       { value: '5', label: 'SHARP QUESTIONS' },
     ],
     tag: 'Post-Seed GTM Strategy',
     title: '30-DAY PLAYBOOK & EXPERIMENT ROADMAP',
     resultLine:
-      'Protect ~25% paid conversion across 7,500 users, push GEO and outbound high, and run partnerships in parallel.',
+      'Keep the ~25% paid share across 7,500 users while scaling signups, fix AI answer gaps, and test signal outbound.',
     ctaLabel: 'EXPLORE 30-DAY PLAYBOOK',
   },
 ];
@@ -138,6 +138,31 @@ export function HomePage({ onNavigate }: HomePageProps) {
             I&apos;ve studied your business, audited 60 live AI answers, built a runnable
             signal-outbound scanner, and updated a 30-day plan around your Dec 9 seed news.
           </p>
+
+          {/* Top Proof Strip */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 font-mono text-xs">
+            <a
+              href="/geo-audit"
+              onClick={(e) => handleOpenCard(e, '/geo-audit')}
+              className="rounded-full border border-[#26b65a]/35 bg-[#0d1912]/90 px-3 py-1 text-zinc-200 transition-colors hover:border-[#26b65a]/70 hover:text-white"
+            >
+              <span className="font-bold text-[#4ade80]">27/60</span> mentions
+            </a>
+            <a
+              href="/geo-audit"
+              onClick={(e) => handleOpenCard(e, '/geo-audit')}
+              className="rounded-full border border-white/15 bg-[#0d1210]/90 px-3 py-1 text-zinc-200 transition-colors hover:border-[#26b65a]/60 hover:text-white"
+            >
+              <span className="font-bold text-amber-300">1/10</span> on ChatGPT
+            </a>
+            <a
+              href="/geo-audit"
+              onClick={(e) => handleOpenCard(e, '/geo-audit')}
+              className="rounded-full border border-[#26b65a]/35 bg-[#0d1912]/90 px-3 py-1 text-zinc-200 transition-colors hover:border-[#26b65a]/70 hover:text-white"
+            >
+              <span className="font-bold text-[#4ade80]">6/6</span> on MCP prompt
+            </a>
+          </div>
 
           {/* Clean Dual Pill CTA Row */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

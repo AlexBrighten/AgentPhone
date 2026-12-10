@@ -58,9 +58,9 @@ const INDEX_ENTRIES: IndexEntry[] = [
   },
   {
     code: 'SEC-02',
-    title: '15-Minute Founder Agenda',
-    desc: '3-slot discussion plan & quick-copy agenda',
-    keywords: ['agenda', 'discuss', 'call', '15', 'meeting'],
+    title: '15-Minute Call, Work & About',
+    desc: 'GTM role ask, immediate remote cadence, 5 work links & brief bio',
+    keywords: ['agenda', 'discuss', 'call', '15', 'meeting', 'about', 'works', 'cv'],
     action: { type: 'route', route: '/', hash: 'call' },
   },
   {

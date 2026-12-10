@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowLeft, ArrowRight, HelpCircle } from 'lucide-react';
 import { BusinessSection } from '../components/BusinessSection';
 import { CallCtaBlock } from '../components/CallCtaBlock';
@@ -6,7 +5,8 @@ import { HypothesesSection } from '../components/HypothesesSection';
 import { IcpFunnelSection } from '../components/IcpFunnelSection';
 import { MarketMapSection } from '../components/MarketMapSection';
 import { RoadmapSection } from '../components/RoadmapSection';
-import { epistemicBanner, openQuestions, type HypothesisCategory } from '../data/briefData';
+import { SourceLinks } from '../components/SourceLinks';
+import { epistemicBanner, openQuestions } from '../data/briefData';
 import type { AppRoute } from '../lib/router';
 
 interface PlaybookPageProps {
@@ -14,32 +14,15 @@ interface PlaybookPageProps {
 }
 
 const sectionAnchors = [
-  { id: 'business', label: '01 Business' },
-  { id: 'market', label: '02 Market' },
-  { id: 'funnel', label: '03 ICP & Funnel' },
-  { id: 'hypotheses', label: '04 Hypotheses' },
-  { id: 'roadmap', label: '05 30-Day Plan' },
-  { id: 'questions', label: '06 Open Questions (5)' },
+  { id: 'business', label: '01 Your business' },
+  { id: 'market', label: '02 Competitors' },
+  { id: 'funnel', label: '03 Who to target' },
+  { id: 'hypotheses', label: '04 Ideas to test' },
+  { id: 'roadmap', label: '05 First 30 days' },
+  { id: 'questions', label: '06 Questions for you (5)' },
 ];
 
 export function PlaybookPage({ onNavigate }: PlaybookPageProps) {
-  const [hypothesisCategory, setHypothesisCategory] = useState<HypothesisCategory>('all');
-  const [highlightedHypothesis, setHighlightedHypothesis] = useState<string | null>(null);
-
-  const handleSelectHypothesis = (code: string) => {
-    setHypothesisCategory('all');
-    setHighlightedHypothesis(code);
-    requestAnimationFrame(() => {
-      document.getElementById(`hypothesis-${code}`)?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center',
-      });
-    });
-    setTimeout(() => {
-      setHighlightedHypothesis((current) => (current === code ? null : current));
-    }, 2800);
-  };
-
   return (
     <div>
       {/* Playbook header */}
@@ -63,70 +46,76 @@ export function PlaybookPage({ onNavigate }: PlaybookPageProps) {
           </div>
 
           <span className="mt-6 block font-mono text-xs uppercase tracking-widest text-[#26b65a]">
-            Card 03 / Post-Seed GTM Playbook
+            Card 03 / 30-day growth plan
           </span>
           <h1 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Where growth could come from — and the 30-day test sequence
+            Where AgentPhone could grow, and what I&apos;d test first
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-            {epistemicBanner.lead} {epistemicBanner.context}
+            {epistemicBanner.lead}
+          </p>
+          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-400 sm:text-sm">
+            {epistemicBanner.context}
           </p>
 
           {/* In-page anchor strip */}
-          <div className="mt-6 flex flex-wrap gap-1.5">
-            {sectionAnchors.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="rounded-md border border-white/10 bg-[#111114] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:border-[#26b65a]/45 hover:text-white"
-              >
-                {item.label}
-              </a>
-            ))}
+          <div className="mt-6">
+            <div className="mb-2 font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+              Sections
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {sectionAnchors.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="rounded-md border border-white/10 bg-[#111114] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:border-[#26b65a]/45 hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <BusinessSection />
       <MarketMapSection />
-      <IcpFunnelSection onSelectHypothesis={handleSelectHypothesis} />
-      <HypothesesSection
-        category={hypothesisCategory}
-        onCategoryChange={setHypothesisCategory}
-        highlightedCode={highlightedHypothesis}
-      />
-      <RoadmapSection onSelectHypothesis={handleSelectHypothesis} />
+      <IcpFunnelSection onNavigate={onNavigate} />
+      <HypothesesSection onNavigate={onNavigate} />
+      <RoadmapSection onNavigate={onNavigate} />
 
-      {/* 06 / Five Sharp Questions (trimmed of facts already answered by Dec 9-10 news) */}
-      <section id="questions" className="border-b border-white/[0.08] py-16 sm:py-20">
+      {/* 06 / Questions for you */}
+      <section id="questions" className="border-b border-white/[0.08] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-8">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#26b65a]">
-              06 / What I still cannot see from outside
-            </span>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Five sharp questions (trimmed of anything TechCrunch already answered)
-            </h2>
-          </div>
+          <span className="font-mono text-xs uppercase tracking-widest text-[#26b65a]">
+            06 / Questions for you
+          </span>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Five things I can&apos;t see from outside
+          </h2>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {openQuestions.map((item, idx) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-white/[0.08] bg-[#111114] p-5"
+                className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111114] p-5"
               >
-                <div className="flex items-center gap-2 font-mono text-[11px] text-[#4ade80]">
-                  <HelpCircle className="h-3.5 w-3.5" />
-                  <span>QUESTION 0{idx + 1}</span>
+                <div>
+                  <div className="flex items-center gap-2 font-mono text-[11px] text-[#4ade80]">
+                    <HelpCircle className="h-3.5 w-3.5" />
+                    <span>QUESTION 0{idx + 1}</span>
+                  </div>
+                  <h3 className="mt-2 font-display text-base font-semibold text-white">
+                    {item.question}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-400">{item.whyItMatters}</p>
                 </div>
-                <h3 className="mt-2 font-display text-base font-semibold text-white">
-                  {item.question}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400">{item.whyItMatters}</p>
+
+                <SourceLinks sources={[item.source]} className="mt-3 pt-2" />
               </div>
             ))}
           </div>
@@ -151,7 +140,7 @@ export function PlaybookPage({ onNavigate }: PlaybookPageProps) {
               }}
               className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#4ade80] hover:underline"
             >
-              Inspect 02 / Outbound Engine (/outbound-engine)
+              Inspect 02 / Company List (/outbound-engine)
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>

@@ -13,6 +13,11 @@ import {
 } from 'lucide-react';
 import scannerSource from '../../scripts/signal_scanner.mjs?raw';
 import {
+  DOSSIER_THEMES,
+  DossierCard,
+  type DossierThemeKey,
+} from '../components/DossierCard';
+import {
   outboundMeta,
   signalDefinitions,
   verifiedOutboundRows,
@@ -30,6 +35,8 @@ const signalLabels: Record<OutboundSignalType, string> = {
   job_post: 'Job posts',
   yc_directory: 'YC list',
 };
+
+const SOURCE_THEMES: readonly DossierThemeKey[] = ['emerald', 'cyan', 'amber'];
 
 export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
   const [typeFilter, setTypeFilter] = useState<'all' | OutboundSignalType>('all');
@@ -158,26 +165,38 @@ export function OutboundEnginePage({ onNavigate }: OutboundEnginePageProps) {
         <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
           How I found them
         </h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {signalDefinitions.map((sig, idx) => (
-            <div
-              key={sig.type}
-              className="rounded-xl border border-white/[0.08] bg-[#111114] p-5"
-            >
-              <div className="font-mono text-[11px] text-[#4ade80]">SOURCE 0{idx + 1}</div>
-              <h3 className="mt-1.5 font-display text-base font-semibold text-white">
-                {sig.label}
-              </h3>
-              <div className="mt-1.5 rounded bg-[#16161a] px-2 py-1 font-mono text-[10px] text-zinc-400">
-                {sig.endpoint}
-              </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">{sig.howItWorks}</p>
-            </div>
-          ))}
+        <div className="mt-6 grid gap-7 lg:grid-cols-3">
+          {signalDefinitions.map((sig, idx) => {
+            const num = `0${idx + 1}`;
+            const theme = SOURCE_THEMES[idx % SOURCE_THEMES.length];
+            return (
+              <DossierCard
+                key={sig.type}
+                num={num}
+                total="03"
+                theme={theme}
+                tag="Source"
+                title={sig.label}
+                body={sig.howItWorks}
+                footerSlot={
+                  <div className="flex items-start justify-between gap-3">
+                    <code
+                      className={`break-all font-mono text-[10.5px] leading-relaxed ${DOSSIER_THEMES[theme].tagNumber}`}
+                    >
+                      {sig.endpoint}
+                    </code>
+                    <span className="shrink-0 font-mono text-[11px] text-zinc-500 tabular-nums">
+                      {num} / 03
+                    </span>
+                  </div>
+                }
+              />
+            );
+          })}
         </div>
 
         {/* Private list boundary callout */}
-        <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#111114] p-4 text-xs text-zinc-300">
+        <div className="mt-8 flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#111114] p-4 text-xs text-zinc-300">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#26b65a]" />
           <div>
             <span className="font-mono font-semibold text-white">Note: </span>

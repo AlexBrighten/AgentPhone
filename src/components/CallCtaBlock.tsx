@@ -58,7 +58,7 @@ export function CallCtaBlock({ id = 'call' }: CallCtaBlockProps) {
           <div className="mt-6 grid gap-3 md:grid-cols-3">
             {callAgenda.slots.map((slot) => (
               <div
-                key={slot.time}
+                key={slot.title}
                 className="rounded-lg border border-white/[0.08] bg-[#0b0c0e] p-4"
               >
                 <div className="font-mono text-[11px] font-semibold text-[#4ade80]">

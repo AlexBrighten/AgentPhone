@@ -20,7 +20,7 @@ interface CardThemeClasses {
   ctaHover: string;
 }
 
-const DOSSIER_THEMES: Record<DossierThemeKey, CardThemeClasses> = {
+export const DOSSIER_THEMES: Record<DossierThemeKey, CardThemeClasses> = {
   emerald: {
     backCard: 'border-[#26b65a]/25 bg-[#09120d]',
     frontCard: 'border-[#26b65a]/25 bg-[#0e1411]',

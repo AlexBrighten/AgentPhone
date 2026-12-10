@@ -38,16 +38,8 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[#08080a] text-[#f4f4f5]">
       <div className="bg-[#26b65a] px-4 py-2 text-center text-[#052e16]">
-        <div className="mx-auto inline-flex max-w-6xl flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-[11px] font-bold leading-snug">
-          <span>Congrats on the Dec 9 $4.5M seed &amp; 50M+ calls/texts in 30 days</span>
-          <a
-            href="https://agentphone.ai/blog/seed-round"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center rounded-full border border-[#052e16]/35 bg-[#052e16]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#052e16] transition-colors hover:bg-[#052e16]/20"
-          >
-            Read announcement →
-          </a>
+        <div className="mx-auto max-w-6xl font-mono text-[11px] font-bold leading-snug">
+          Congrats on your $4.5M seed round and 50M+ calls and texts in 30 days!
         </div>
       </div>
 
@@ -64,7 +56,10 @@ export function App() {
         {route === '/playbook' && <PlaybookPage onNavigate={navigate} />}
       </main>
 
-      <Footer onNavigate={navigate} />
+      <Footer
+        onNavigate={navigate}
+        onOpenCommandPalette={() => setIsPaletteOpen(true)}
+      />
 
       <CommandPalette
         isOpen={isPaletteOpen}
